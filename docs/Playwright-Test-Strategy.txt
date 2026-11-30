@@ -1,0 +1,233 @@
+CLAIMS APPLICATION - PLAYWRIGHT TEST STRATEGY
+Evidence date: 2026-11-30
+Purpose: Explain the risk addressed and automation rationale for each of the 38 implemented Playwright cases.
+
+======================================================================
+1. SCOPE AND EXECUTION APPROACH
+======================================================================
+
+The existing JavaScript Playwright framework tests the live claims application through four spec files:
+  tests/api/claims-api.spec.js
+  tests/ui/admin-flow.spec.js
+  tests/ui/auth.spec.js
+  tests/ui/claims-workflow.spec.js
+
+The current run discovers 38 tests and executes them in one Chromium Playwright run. The mix is deliberate:
+  - Browser UI tests verify what claimants and admins see and do.
+  - Authenticated page.request calls exercise the BFF API using the browser's session and CSRF context.
+  - WebSocket tests check event delivery, reconnect, and handshake behavior against the running stack.
+
+Run:
+  npx.cmd playwright test --reporter=list
+
+Latest full run on the local live stack:
+  33 passed, 5 failed out of 38.
+  API 10/14; admin/realtime UI 6/6; auth 5/6; claim workflow UI 12/12.
+  The five failing tests are API-05, API-12, API-13, API-14, and AUTH-05. Their live observations, contract references, and severity are in Playwright-Test-Case-Inventory.txt.
+
+The shared browser showed the local UI login route at http://localhost:3101/login?redirect=%2Fclaims. Test configuration may use APP_URL/BFF_URL/CLAIMS_URL environment values; secrets are not included in this document.
+
+======================================================================
+2. WHY THESE RISKS WERE CHOSEN
+======================================================================
+
+P0 - Access control and session lifecycle
+Authentication establishes the identity used by all claims operations. A logout that leaves a session usable, a claimant reaching admin APIs, or an admin failing to list privileged data can cause account compromise, data exposure, or an unusable workflow. These behaviors are cheap to re-run and should block release when they fail.
+
+P0 - Claim creation and server-side validation
+Claim submission is the product's core transaction. UI validation alone can be bypassed, so invalid amounts, dates, locations, and descriptions are also sent directly to the API. Tests compare claim IDs before and after invalid requests to detect unintended writes.
+
+P0 - Ownership and status rules
+Claims contain claimant information and status drives downstream handling. Authorization and transition tests verify both the response and persisted/claimant-visible state. The non-owner test currently uses an admin as the requesting non-owner; claimant-to-claimant isolation is a known gap.
+
+P1 - Dashboard data and caching
+Administrators use aggregate counts to make decisions. Tests compare totals with list API data, exercise flush and bypass controls, and check whether the advertised cache-hit/stale behavior occurs. The current cache behavior test fails, so this is not considered verified.
+
+P1 - Realtime status delivery and recovery
+Status events, socket reconnection, and invalid handshake rejection cross frontend, BFF, and messaging boundaries. A UI indicator alone would not prove messages arrive; one test matches the event's type, claim ID, and status.
+
+P1 - Wizard usability and validation feedback
+The additional UI cases test disabled progression, min/max boundaries, review accuracy, back-navigation persistence, and server-error presentation. These catch user-facing regressions without duplicating every API boundary test.
+
+======================================================================
+3. TEST-BY-TEST AUTOMATION RATIONALE
+======================================================================
+
+API-01 - Claimant can list claims through the API
+Priority: P0
+Reason: This is the claimant's primary read operation. It verifies authenticated access and the array response contract.
+
+API-02 - Admin dashboard stats endpoint returns a structured response
+Priority: P1
+Reason: Asserts the dashboard API's shape and data types so frontend aggregation consumers do not break silently.
+
+API-03 - Server rejects zero claim amount
+Priority: P0
+Reason: Zero is a core business-invalid boundary. API-level submission proves validation does not depend on browser code; unchanged claim IDs check no write occurred.
+
+API-04 - Server rejects amount above maximum
+Priority: P0
+Reason: The upper financial limit is a business rule with direct impact. The service must reject requests that bypass client validation.
+
+API-05 - Server rejects future incident date
+Priority: P0
+Reason: A future incident date is explicitly prohibited by claim validation. The test currently fails because the live endpoint returned 500 instead of contract 400, making this a release-relevant defect.
+
+API-06 - Server rejects short description
+Priority: P1
+Reason: Verifies the API enforces the documented minimum text length, independent of the UI.
+
+API-07 - Server rejects long description
+Priority: P1
+Reason: Verifies the API enforces the documented maximum and protects service/data constraints.
+
+API-08 - Server rejects short incident location
+Priority: P1
+Reason: Ensures incomplete location data cannot be persisted through a direct API request.
+
+API-09 - Server rejects long incident location
+Priority: P1
+Reason: Ensures the server enforces the maximum even when a client ignores the UI's input limit.
+
+API-10 - Claimant is denied admin-only APIs
+Priority: P0
+Reason: Tests backend authorization on three privileged endpoints. Route hiding alone is not a security boundary.
+
+API-11 - Admin can list users
+Priority: P1
+Reason: Exercises a privileged admin function and checks the response contains expected user-role data.
+
+API-12 - Non-owner cannot fetch a claimant claim
+Priority: P0
+Reason: Claim ownership is a confidentiality boundary. A separate context prevents the owner session from being reused. Current test's admin identity is not a second claimant, so full claimant-to-claimant coverage remains a follow-up.
+
+API-13 - Illegal status transition is rejected and persisted status remains unchanged
+Priority: P0
+Reason: Status transitions are business-state rules. Checking both the error and subsequent reads catches a response-only failure as well as an unintended state mutation.
+
+API-14 - Dashboard totals and cache behavior match API data
+Priority: P1
+Reason: Checks aggregate correctness, cache flush, a repeat hit, stale behavior after data changes, and fresh bypass. This couples multiple related cache expectations into one integration scenario and restores state/cache in cleanup.
+
+ADM-01 - Admin can update submitted claim to under review
+Priority: P0
+Reason: Verifies the actual admin user workflow, including claim setup, role change, status action, and visible result.
+
+ADM-02 - Dashboard cache controls remain usable
+Priority: P1
+Reason: Confirms cache buttons are actionable and flushing does not leave the dashboard broken. It complements, but does not replace, API-14.
+
+ADM-03 - Realtime connection indicator is visible
+Priority: P1
+Reason: A quick authenticated UI health signal for the real-time feature.
+
+ADM-04 - Claimant receives admin status change over WebSocket
+Priority: P1
+Reason: Confirms a status change crosses the admin API and event channel and reaches the claimant with the correct claim ID and status.
+
+ADM-05 - Authenticated WebSocket reconnects after interruption
+Priority: P1
+Reason: Network drops are expected in browser sessions. The test checks observable reconnecting state, a new socket, and return to Live.
+
+ADM-06 - WebSocket rejects missing/invalid tokens
+Priority: P0
+Reason: An unauthenticated connection must not subscribe to claim events. This verifies rejection for missing and invalid values, but not every possible token transport.
+
+AUTH-01 - Admin login routes to dashboard
+Priority: P0
+Reason: Verifies the admin role's primary login and intended destination.
+
+AUTH-02 - Claimant login routes to claims
+Priority: P0
+Reason: Verifies the claimant role's primary login and intended destination.
+
+AUTH-03 - Invalid login is rejected
+Priority: P0
+Reason: Prevents invalid credentials from creating an authenticated-looking UI session.
+
+AUTH-04 - Claimant cannot access admin route
+Priority: P0
+Reason: Catches visible route-guard regressions for a lower-privileged role. API-10 separately validates server enforcement.
+
+AUTH-05 - Logout clears cookies and blocks protected requests
+Priority: P0
+Reason: Logout must end the session, not merely navigate away. Cookie absence plus a protected API 401 is stronger evidence than checking the redirect alone. It currently fails and should remain a release blocker until resolved.
+
+AUTH-06 - Refresh endpoint renews authenticated cookies
+Priority: P1
+Reason: Verifies the refresh endpoint's response and cookie renewal. It is intentionally an endpoint-level check; it does not simulate natural token expiry.
+
+UI-01 - Claimant submits valid claim through wizard
+Priority: P0
+Reason: End-to-end happy path for the core claimant task; confirms the flow reaches a created claim and visible status.
+
+UI-02 - UI rejects combined invalid date, location, and amount
+Priority: P0
+Reason: Validates fast feedback across required form controls. Grouping closely related invalid fields keeps the suite focused; server validation is covered separately.
+
+UI-03 - Description minimum and maximum behavior
+Priority: P1
+Reason: Exercises both description-length edges from the user's perspective, including input limiting at the maximum.
+
+UI-04 - Claim list exposes no delete action
+Priority: P2
+Reason: Protects the claimant workflow from an unintended destructive control. Lower risk than submission, authorization, or status handling.
+
+UI-05 - Next stays disabled when step-one fields are empty
+Priority: P1
+Reason: Prevents incomplete form progression and makes required-field behavior explicit.
+
+UI-06 - UI rejects amount above maximum
+Priority: P1
+Reason: Ensures immediate browser feedback. It is intentionally separate from API-04 because client and server validation are different trust boundaries.
+
+UI-07 - Location is limited to maximum length
+Priority: P1
+Reason: Verifies the input control does not allow oversized data before submission.
+
+UI-08 - Minimum amount and location are accepted
+Priority: P1
+Reason: Negative tests alone can accidentally reject valid boundary values. This confirms inclusive minimums allow progression.
+
+UI-09 - Minimum-length description advances
+Priority: P1
+Reason: Confirms the exact minimum valid description is accepted by the wizard.
+
+UI-10 - Wizard navigation preserves form values
+Priority: P1
+Reason: Prevents user work loss when navigating backward to correct or confirm entered values.
+
+UI-11 - Review step shows entered details
+Priority: P1
+Reason: Ensures the final confirmation screen accurately represents what the user is about to submit.
+
+UI-12 - Review displays a server-style validation error
+Priority: P1
+Reason: Verifies the UI stays recoverable and exposes a useful error when submission returns a validation problem. The response is mocked so this tests frontend handling, not backend correctness.
+
+======================================================================
+4. DEFECT TRIAGE / PRIORITY ORDER
+======================================================================
+
+Immediate (P0):
+  1. AUTH-05 logout: after logout the live browser still had access_token and refresh_token, and /api/claims returned 200. Confirm logout request/response and fix session invalidation.
+  2. API-05 future-date: documented client validation currently returns 500.
+  3. API-12 ownership response: documented 403 currently returns 500; add a second claimant fixture to complete claimant-A/claimant-B coverage.
+  4. API-13 illegal transition: documented 400 currently returns 500; preserve REJECTED state and correct response mapping.
+
+Next (P1):
+  5. API-14 dashboard cache: repeat and post-update calls report cacheHit=false; investigate cache read/write behavior.
+  6. Re-run ADM-04/05/06 real-time checks after backend changes.
+  7. Consider direct database assertions and isolated test data if the environment supports them.
+
+======================================================================
+5. TEST DESIGN NOTES AND LIMITATIONS
+======================================================================
+
+- Tests use role fixtures and shared claim data/date helpers; no credentials are printed here.
+- Playwright runs with one worker and no retries. This avoids shared-data races and makes the observed failures reproducible, but parallel runs are not verified.
+- The suite is Chromium-only.
+- Some tests create claims and do not delete them. The dashboard test uses live list APIs for current totals and restores status/cache where possible. Prefer an isolated test database for repeatable CI.
+- Passing means only that the assertions in that scenario passed on this local run. It does not establish broad production coverage.
+- The 5 failures are kept as failures; they are not waived or relabeled as expected.
+- Source-code clues and contract comparisons for each failing case are in Playwright-Test-Case-Inventory.txt.

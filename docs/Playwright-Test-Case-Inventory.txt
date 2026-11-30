@@ -1,0 +1,534 @@
+CLAIMS APPLICATION - PLAYWRIGHT TEST CASE INVENTORY
+Evidence date: 2026-11-30
+Purpose: List every test currently discovered by the JavaScript Playwright framework, the actions performed, expected behavior, and latest live result.
+
+======================================================================
+1. RUN SCOPE AND RESULT
+======================================================================
+
+Framework root:
+  playwright-qa-framework
+
+Full-suite command:
+  npx.cmd playwright test --reporter=list
+
+Discovery:
+  38 tests in 4 spec files; Chromium project; one worker; retries disabled.
+
+Latest full live run:
+  33 passed, 5 failed.
+
+Suite results:
+  tests/api/claims-api.spec.js       10 passed, 4 failed (14 total)
+  tests/ui/admin-flow.spec.js         6 passed, 0 failed (6 total)
+  tests/ui/auth.spec.js               5 passed, 1 failed (6 total)
+  tests/ui/claims-workflow.spec.js   12 passed, 0 failed (12 total)
+
+The shared live browser page was at:
+  http://localhost:3101/login?redirect=%2Fclaims
+
+The tests use configured local role fixtures. Credentials are intentionally not reproduced here.
+
+How to interpret status:
+  PASS means the test's Playwright assertions passed in the full run.
+  FAIL means an assertion did not match observed live behavior. The exact observed status and contract comparison are listed for the five failures.
+  A passing UI validation test is not evidence that the corresponding server/API validation works; UI and API cases exercise different layers.
+
+======================================================================
+2. CONTRACT AND SOURCE REFERENCES
+======================================================================
+
+Primary BFF contract:
+  bff-service/src/main/resources/openapi/bff-api.yml
+  - POST /api/auth/logout: 204; logout clears authentication cookie.
+  - POST /api/claims: 201 for creation; 400 for validation errors. The contract example says a future incident date is invalid.
+  - GET /api/claims: returns the authenticated user's claims.
+  - GET /api/claims/{claimId}: 403 when the claim belongs to a different user.
+  - GET /api/admin/dashboard/stats: Redis cache behavior; bypassCache=true fetches fresh data; response contains cacheHit.
+  - POST /api/admin/dashboard/flush-cache: 204 when the cache is flushed.
+  - GET /api/admin/users and /api/admin/claims: admin-only routes, with 403 for insufficient permissions.
+  - PATCH /api/admin/claims/{claimId}/status: 400 for an invalid transition.
+  - SubmitClaimRequest schema: incidentLocation length 5-200, description length 10-1000, claimAmount 0.01-1,000,000.
+
+Claims Service contract:
+  claims-service/src/main/resources/openapi/claims-api.yml
+  The service contract also specifies validation errors, ownership denial, admin authorization, dashboard cache, and the same claim field constraints.
+
+Automation sources:
+  tests/api/claims-api.spec.js
+  tests/ui/admin-flow.spec.js
+  tests/ui/auth.spec.js
+  tests/ui/claims-workflow.spec.js
+  tests/support/apiTestHelpers.js
+  tests/support/claimTestData.js
+
+Failure evidence:
+  Playwright's full and focused run output records expected/received values.
+  Each test writes a result.json summary, test.log, screenshots, and trace.zip in its own folder under test-results/. Playwright saves video.webm in that folder. Failed tests also include Playwright error-context and failure screenshots. The specific failed assertions are reproduced in section 7 below.
+
+======================================================================
+3. API TESTS (14)
+======================================================================
+
+API-01 - Claimant can list claims through the API
+Result: PASS
+Actions:
+  1. Log in using the claimant fixture.
+  2. Send GET /api/claims from the authenticated browser context.
+  3. Assert HTTP 200 and that the response is a JSON array.
+Why this test is present:
+  Confirms the authenticated claimant list endpoint is reachable and returns its documented response shape.
+
+API-02 - Admin dashboard stats endpoint returns a structured response
+Result: PASS
+Actions:
+  1. Log in using the admin fixture.
+  2. Send GET /api/admin/dashboard/stats?bypassCache=true.
+  3. Assert HTTP 200 and numeric totalUsers/totalClaims, an object for claimsByStatus, and boolean cacheHit.
+Why:
+  Catches endpoint authorization, serialization, and response-shape regressions independently of the dashboard rendering.
+
+API-03 - Server rejects claim with zero claim amount
+Result: PASS
+Actions:
+  1. Log in as claimant and read the current claim list.
+  2. Submit POST /api/claims with claimAmount set to zero.
+  3. Assert HTTP 400.
+  4. Read the claim list again and assert no claim ID was added.
+Why:
+  Enforces the server-side lower amount boundary and prevents invalid data persistence.
+
+API-04 - Server rejects claim with claim amount above the maximum
+Result: PASS
+Actions:
+  1. Log in as claimant and record existing claim IDs.
+  2. Submit POST /api/claims with claimAmount set to 1,000,001.
+  3. Assert HTTP 400 and verify the claim list has no new ID.
+Why:
+  Verifies the server, not just the browser, enforces the contract's maximum amount.
+
+API-05 - Server rejects claim with future incident date
+Result: FAIL
+Actions:
+  1. Log in as claimant and record existing claim IDs.
+  2. Submit POST /api/claims with an incident date one day in the future.
+  3. Expect HTTP 400.
+  4. Verify the claim list is unchanged.
+Observed:
+  HTTP 500 with a generic Internal Server Error body for /api/claims; expected 400.
+  The unchanged-list assertion passed, so this test reproduced an error-contract defect without showing a created claim.
+Contract/defect reference:
+  bff-api.yml, POST /api/claims, 400 Validation error; its example detail is "Incident date cannot be in the future".
+  See defect D-02 in section 7 of this document.
+
+API-06 - Server rejects claim with short description
+Result: PASS
+Actions:
+  1. Log in as claimant and record existing claim IDs.
+  2. Submit a description one character shorter than the minimum.
+  3. Assert HTTP 400 and verify the claim list has no new ID.
+Why:
+  Checks the server-side minimum description boundary and no-write behavior.
+
+API-07 - Server rejects claim with long description
+Result: PASS
+Actions:
+  1. Log in as claimant and record existing claim IDs.
+  2. Submit a description one character longer than the maximum.
+  3. Assert HTTP 400 and verify the claim list has no new ID.
+Why:
+  Checks the server-side maximum description boundary and no-write behavior.
+
+API-08 - Server rejects claim with short incident location
+Result: PASS
+Actions:
+  1. Log in as claimant and record existing claim IDs.
+  2. Submit a location one character shorter than the minimum.
+  3. Assert HTTP 400 and verify the claim list has no new ID.
+Why:
+  Confirms the service rejects undersized location data even if a client bypasses the form.
+
+API-09 - Server rejects claim with long incident location
+Result: PASS
+Actions:
+  1. Log in as claimant and record existing claim IDs.
+  2. Submit a location one character longer than the maximum.
+  3. Assert HTTP 400 and verify the claim list has no new ID.
+Why:
+  Confirms the service enforces the location maximum and does not persist invalid claims.
+
+API-10 - Claimant is denied access to admin-only APIs
+Result: PASS
+Actions:
+  1. Log in as claimant.
+  2. Request /api/admin/users, /api/admin/claims, and /api/admin/dashboard/stats.
+  3. Assert each response is HTTP 403.
+Why:
+  Backend role checks must protect privileged data regardless of frontend route guards.
+
+API-11 - Admin can list users through the API
+Result: PASS
+Actions:
+  1. Log in as admin.
+  2. Request GET /api/admin/users.
+  3. Assert HTTP 200, an array response, and at least one ADMIN role in the returned users.
+Why:
+  Verifies the privileged users endpoint works for an authorized role and returns expected data.
+
+API-12 - A non-owner cannot fetch a claimant claim
+Result: FAIL
+Actions:
+  1. Log in as claimant and create a valid claim.
+  2. Confirm the owner can fetch that claim (HTTP 200).
+  3. In a separate browser context, log in as admin and request the same GET /api/claims/{claimId}.
+  4. Expect HTTP 403 for the non-owner request.
+Observed:
+  HTTP 500 with a generic Internal Server Error body; expected 403.
+Scope limitation:
+  The non-owner identity in this test is the admin fixture, not a second claimant. This is evidence for the tested ownership/error-mapping path, but does not prove claimant-A versus claimant-B isolation.
+Contract/defect reference:
+  bff-api.yml, GET /api/claims/{claimId}, 403 Forbidden when the claim belongs to a different user.
+  See defect D-03 in section 7 of this document.
+
+API-13 - Illegal status transition is rejected and claimant sees the persisted status
+Result: FAIL
+Actions:
+  1. Log in as claimant and create a valid claim.
+  2. Log in as admin in a separate context and transition SUBMITTED to REJECTED (expected HTTP 200).
+  3. Attempt REJECTED to APPROVED and expect HTTP 400.
+  4. Fetch the admin claim list and verify the status is still REJECTED.
+  5. Fetch the claim as its claimant and verify the status is still REJECTED.
+Observed:
+  The illegal transition returned HTTP 500 instead of 400. The checks that the status remained REJECTED and that the claimant still saw REJECTED passed.
+Contract/defect reference:
+  bff-api.yml, PATCH /api/admin/claims/{claimId}/status, 400 Invalid status transition.
+  See defect D-04 in section 7 of this document.
+
+API-14 - Dashboard totals and cache behavior match API data
+Result: FAIL
+Actions:
+  1. Create a claim as claimant; log in as admin separately.
+  2. Read users and claims lists to obtain reference totals.
+  3. Flush dashboard cache and expect HTTP 204.
+  4. Read baseline dashboard stats and compare totals and status counts with list API data.
+  5. Request stats again and expect cacheHit=true with unchanged status counts.
+  6. Change the test claim to UNDER_REVIEW.
+  7. Request stats without bypass and expect a cache hit with the old status snapshot.
+  8. Request stats with bypassCache=true and expect fresh counts.
+  9. Restore claim status and flush cache in cleanup.
+Observed:
+  Baseline totals matched the list APIs and the flush/bypass operations returned successful responses. Repeated and post-update normal reads returned cacheHit=false rather than true. In the focused live run, the expected stale counts were SUBMITTED=58 and UNDER_REVIEW=10; the normal post-update response instead reflected SUBMITTED=57 and UNDER_REVIEW=11. These counts are a time-specific data snapshot, not constants.
+Contract/defect reference:
+  bff-api.yml, GET /api/admin/dashboard/stats: results are cached; bypassCache=true forces fresh data; response includes cacheHit.
+  See defect D-05 in section 7 of this document.
+
+======================================================================
+4. ADMIN, DASHBOARD, AND REALTIME TESTS (6)
+======================================================================
+
+ADM-01 - Admin can update a submitted claim to under review
+Result: PASS
+Actions:
+  1. Log in as claimant and use the UI wizard to submit a valid claim.
+  2. Log out and log in as admin.
+  3. Open the admin claims list.
+  4. Change the selected claim status to UNDER_REVIEW and confirm.
+  5. Assert the updated status is visible in the admin UI.
+Why:
+  Exercises claim creation, role switching, admin status change, and visible result across the UI boundary.
+
+ADM-02 - Dashboard cache controls remain usable without breaking the page
+Result: PASS
+Actions:
+  1. Log in as admin and open the dashboard.
+  2. Use Load from Cache and assert the cache badge appears.
+  3. Flush the cache and assert the dashboard still loads.
+Why:
+  Checks the user-visible cache controls and page resilience. It does not by itself prove a backend cache hit; API-14 checks that contract.
+
+ADM-03 - Realtime connection status indicator is visible for authenticated users
+Result: PASS
+Actions:
+  1. Log in as admin and open the dashboard.
+  2. Assert the connection indicator is visible and reports Live.
+Why:
+  Gives a fast UI-level signal that an authenticated session can establish realtime connectivity.
+
+ADM-04 - Claimant receives the admin status change over the authenticated websocket
+Result: PASS
+Actions:
+  1. Log in as claimant and observe WebSocket frames for /api/ws/claims.
+  2. Create a valid claim through the authenticated API context.
+  3. Log in as admin in a separate browser context and update the claim to UNDER_REVIEW.
+  4. Wait for a claimant-side message matching event type, claim ID, and new status.
+  5. Restore the claim to SUBMITTED and close the admin context.
+Why:
+  Tests the cross-role real-time integration, not merely the presence of a connection indicator.
+
+ADM-05 - Authenticated websocket reconnects after a network interruption
+Result: PASS
+Actions:
+  1. Instrument WebSocket construction in the page and log in as claimant.
+  2. Confirm the connection status is Live and record the socket count.
+  3. Close the active socket.
+  4. Assert the UI reports Reconnecting, a new socket is created, and status returns to Live.
+Why:
+  Checks recovery from a dropped connection, a reliability risk for live claim status updates.
+
+ADM-06 - Websocket handshake rejects missing and invalid tokens
+Result: PASS
+Actions:
+  1. Open a logged-out browser context and load the login page.
+  2. Attempt a WebSocket handshake to /api/ws/claims without a token and with token=invalid.
+  3. Assert neither connection reaches the open state within the test window.
+Why:
+  Verifies unauthenticated/invalid handshake rejection. It does not test valid query-token exposure or prove security against all token sources.
+
+======================================================================
+5. AUTHENTICATION AND ROUTE-PROTECTION TESTS (6)
+======================================================================
+
+AUTH-01 - Admin login succeeds and routes to dashboard
+Result: PASS
+Actions:
+  1. Open the login page and submit valid admin fixture credentials.
+  2. Assert the URL contains /admin/dashboard and the dashboard is visible.
+Why:
+  Covers the admin's primary entry path and role-aware redirect.
+
+AUTH-02 - Claimant login succeeds and routes to claims page
+Result: PASS
+Actions:
+  1. Submit valid claimant fixture credentials.
+  2. Assert the URL contains /claims and the claimant view is visible.
+Why:
+  Covers the claimant's primary entry path and role-aware redirect.
+
+AUTH-03 - Invalid login is rejected
+Result: PASS
+Actions:
+  1. Open login and enter an invalid email/password pair.
+  2. Submit the form and assert the user remains on the login page.
+Why:
+  Prevents an invalid credential submission from appearing to authenticate.
+
+AUTH-04 - Claimant cannot access admin route
+Result: PASS
+Actions:
+  1. Log in as claimant.
+  2. Navigate directly to the admin dashboard route.
+  3. Assert the final URL remains on claims or redirects to login, not the admin dashboard.
+Why:
+  Validates user-facing route protection. Backend authorization is independently covered in API-10.
+
+AUTH-05 - Logout clears auth cookies and blocks subsequent protected requests
+Result: FAIL
+Actions:
+  1. Log in as claimant and confirm access_token and refresh_token cookies exist.
+  2. Click Logout and confirm redirect to /login.
+  3. Assert both authentication cookies are gone.
+  4. Request GET /api/claims and expect HTTP 401.
+Observed:
+  After the redirect, cookies still included access_token and refresh_token (as well as XSRF-TOKEN); GET /api/claims returned HTTP 200 instead of 401.
+Contract/defect reference:
+  bff-api.yml, POST /api/auth/logout: 204 and authentication cookie cleared.
+  See defect D-01 in section 7 of this document.
+
+AUTH-06 - Refresh endpoint renews the authenticated cookies
+Result: PASS
+Actions:
+  1. Log in as claimant.
+  2. POST /api/auth/refresh.
+  3. Assert HTTP 204, Set-Cookie headers for access_token and refresh_token, and both cookies in the browser context.
+Why:
+  Verifies the explicit refresh endpoint contract without waiting for a real token expiry.
+
+======================================================================
+6. CLAIM WORKFLOW UI TESTS (12)
+======================================================================
+
+UI-01 - Claimant submits a valid claim through the wizard
+Result: PASS
+Actions:
+  1. Log in as claimant and open the new claim wizard.
+  2. Enter a past incident date, valid location, and valid amount.
+  3. Continue to supporting details and enter a valid description.
+  4. Continue to review and submit.
+  5. Assert return to /claims and a claim status is visible.
+Why:
+  Covers the principal end-user business flow from form entry through submission.
+
+UI-02 - Claim validation rejects invalid claim values
+Result: PASS
+Actions:
+  1. Open the wizard as claimant.
+  2. Enter a future incident date, a location shorter than five characters, and amount zero.
+  3. Blur the amount field.
+  4. Assert date, location, and amount validation messages appear.
+Why:
+  Checks fast client-side feedback for multiple invalid fields. API-03 and API-05 separately verify server-side handling.
+
+UI-03 - Description length validation is enforced for claims
+Result: PASS
+Actions:
+  1. Complete valid step-one values and continue.
+  2. Enter a description below the ten-character minimum and assert an error.
+  3. Enter text beyond the 1,000-character maximum and assert the input is limited to the maximum.
+Why:
+  Covers both ends of the description boundary from the user's perspective.
+
+UI-04 - Claim list contains no delete action for claimant workflow
+Result: PASS
+Actions:
+  1. Log in as claimant and open the claims list.
+  2. Assert no delete action is exposed for a claim.
+Why:
+  Checks that the claimant view does not expose a destructive action outside the tested workflow.
+
+UI-05 - Step one keeps Next disabled until the required fields are valid
+Result: PASS
+Actions:
+  1. Log in as claimant and open the new claim wizard.
+  2. Leave required fields empty.
+  3. Assert Next is disabled.
+Why:
+  Prevents progression with incomplete data and verifies basic form affordance.
+
+UI-06 - Claim amount above one million is rejected
+Result: PASS
+Actions:
+  1. Open the wizard and enter valid date/location with amount 1,000,001.
+  2. Blur the amount field.
+  3. Assert the amount error appears and Next remains disabled.
+Why:
+  Confirms browser-level maximum validation. API-04 independently tests server-side rejection.
+
+UI-07 - Location input enforces the 200-character maximum
+Result: PASS
+Actions:
+  1. Open the wizard and enter a location longer than 200 characters.
+  2. Assert the field value is limited to 200 characters.
+Why:
+  Verifies client input behavior at the location maximum.
+
+UI-08 - Minimum valid amount and location advance to supporting details
+Result: PASS
+Actions:
+  1. Enter a location exactly five characters long and amount 0.01, with a valid date.
+  2. Assert Next is enabled and click it.
+  3. Assert the supporting-details step is shown.
+Why:
+  Confirms the lower valid boundaries are inclusive, rather than only testing invalid values.
+
+UI-09 - Description at the minimum length advances to review
+Result: PASS
+Actions:
+  1. Complete valid step-one values and continue.
+  2. Enter a description exactly ten characters long.
+  3. Assert Next is enabled, continue, and assert the review step is visible.
+Why:
+  Confirms the minimum description boundary is inclusive in the user flow.
+
+UI-10 - Wizard navigation preserves incident details and description
+Result: PASS
+Actions:
+  1. Enter valid incident information and proceed to the description step.
+  2. Enter a description and proceed to review.
+  3. Navigate back to the description step and then back to incident details.
+  4. Assert description, location, and amount values are preserved.
+Why:
+  Protects user-entered work from accidental loss during navigation.
+
+UI-11 - Review shows the entered claim details
+Result: PASS
+Actions:
+  1. Enter valid incident and description details through the wizard.
+  2. Open the review step.
+  3. Assert the location, formatted amount, and description match the entered values.
+Why:
+  Reduces submission errors by verifying the review summary reflects the form data.
+
+UI-12 - Server validation errors are shown on the review step
+Result: PASS
+Actions:
+  1. Complete valid form fields and open review.
+  2. Intercept POST /api/claims in the browser and return a synthetic HTTP 400 Problem Details body.
+  3. Submit the claim.
+  4. Assert the server-style error detail appears and the wizard remains on review.
+Why:
+  Checks UI error presentation and recovery. The response is mocked by Playwright; this test is not live evidence that the backend returns this 400.
+
+======================================================================
+7. FAILED ASSERTIONS AND DEFECT CLASSIFICATION
+======================================================================
+
+D-01 / AUTH-05 - Logout does not invalidate the observed browser session
+Severity: High (security/session-management impact)
+Expected from BFF contract:
+  POST /api/auth/logout returns 204 and clears the authentication cookie.
+Live evidence:
+  access_token and refresh_token remained after the UI redirected to /login; a protected GET /api/claims returned 200, expected 401.
+Why this is a defect:
+  A user who has logged out can still make an authenticated request in the same browser context. This is directly contrary to the logout contract and leaves the session usable.
+Root cause status:
+  The test proves the live behavior. It does not by itself establish the cause. The UI logout handler sends a POST and redirects after fetch; inspect the logout request/response and CSRF/proxy path before assigning a root cause.
+
+D-02 / API-05 - Future-date validation maps to HTTP 500
+Severity: Medium (business validation and API contract)
+Expected:
+  POST /api/claims with a future incident date returns 400 Validation error.
+Observed:
+  HTTP 500 Internal Server Error, path /api/claims.
+Why this is a defect:
+  Invalid business input is reported as an internal server failure instead of the contract's client validation response; clients cannot reliably distinguish validation from service failure.
+Source clue:
+  ClaimsServiceAdapter.submitClaim wraps a downstream ApiException in IllegalStateException. This is a plausible, source-supported error-mapping path; the live failure is the proof of behavior.
+
+D-03 / API-12 - Non-owner denial maps to HTTP 500
+Severity: Medium (authorization response contract; access was denied)
+Expected:
+  GET /api/claims/{claimId} returns 403 for a non-owner.
+Observed:
+  HTTP 500 Internal Server Error; no claim payload was returned by the observed response.
+Why this is a defect:
+  The request is denied, but the BFF response violates its documented 403 contract and hides an authorization outcome as a server error.
+Scope note:
+  The current automated test uses an admin identity as the non-owner. A second claimant identity is needed to complete the specific claimant-A/claimant-B scenario.
+Source clue:
+  ClaimsServiceAdapter.getClaim converts a downstream 403 into IllegalStateException, consistent with the observed generic 500.
+
+D-04 / API-13 - Illegal status transition maps to HTTP 500
+Severity: Medium (business-rule error mapping; state remained intact in this run)
+Expected:
+  PATCH /api/admin/claims/{claimId}/status for REJECTED -> APPROVED returns 400.
+Observed:
+  HTTP 500. Follow-up assertions found the claim and claimant-visible status remained REJECTED.
+Why this is a defect:
+  The invalid transition was correctly not applied, but the response fails the documented client-error contract and masks a rule violation as an internal error.
+Source clue:
+  Claim.updateStatus throws InvalidStatusTransitionException; ClaimExceptionHandler handles InvalidClaimException but has no handler for InvalidStatusTransitionException.
+
+D-05 / API-14 - Dashboard stats cache is not reported as a hit
+Severity: Medium (cache functionality/performance)
+Expected:
+  After a normal baseline request, the next normal request is served from cache; after a status change, the cached snapshot remains until bypass/expiration; bypassCache=true obtains fresh stats.
+Observed:
+  Normal repeat and post-update responses returned cacheHit=false. In the focused run the post-update counts were SUBMITTED=57 and UNDER_REVIEW=11, whereas the baseline stale snapshot expected SUBMITTED=58 and UNDER_REVIEW=10. The bypass request returned fresh data as designed.
+Why this is a defect:
+  Aggregates were available and updated, but the advertised cache-hit path was not observed. This defeats the expected cache behavior and may increase database work.
+Root cause status:
+  The live test proves the miss. DashboardStatsCache treats Redis runtime read exceptions as cache misses, but the exact Redis cause was not confirmed in this run; do not state a serializer failure without separate logs.
+
+Severity is based on demonstrated impact in this local run; it is not a statistical likelihood or production-wide assessment.
+
+======================================================================
+8. KNOWN COVERAGE LIMITS
+======================================================================
+
+1. The non-owner API test uses admin, not a second claimant. Claimant-to-claimant isolation remains unverified.
+2. Refresh is tested by directly calling /api/auth/refresh and asserting cookies; the test does not wait for real access-token expiry.
+3. The UI server-error presentation case uses a mocked 400 response.
+4. WebSocket handshake coverage checks that missing and invalid tokens do not reach open. It does not test whether a valid query-string token is accepted or leaked.
+5. The dashboard data oracle compares stats with users/claims API lists, not a direct database query.
+6. The suite creates valid claims in the shared environment. Statuses/cache are restored where the test supports cleanup; use an isolated test database when possible.
+7. The test run is sequential (one worker) and Chromium-only. Parallel execution and other browser engines are not covered here.
