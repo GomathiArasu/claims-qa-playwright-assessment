@@ -1,0 +1,18 @@
+[2026-12-01T12:09:23.180Z] Starting test: dashboard totals and cache behavior match API data
+[2026-12-01T12:09:23.967Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:24.120Z] console:log: [HMR] connected
+[2026-12-01T12:09:25.118Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:25.193Z] console:log: [HMR] connected
+[2026-12-01T12:09:25.293Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:27.937Z] console:log: 📨 WebSocket message received: {type: CLAIM_STATUS_CHANGED, claimId: 781e1aae-023c-470f-b133-a05d726b2b8b, newStatus: UNDER_REVIEW, oldStatus: SUBMITTED, timestamp: 2026-12-01T12:09:27.928483673Z}
+[2026-12-01T12:09:27.939Z] console:log: 🔄 Processing WebSocket message: CLAIM_STATUS_CHANGED for claim: 781e1aae-023c-470f-b133-a05d726b2b8b isAdmin: false
+[2026-12-01T12:09:27.940Z] console:log: ✨ Updating claim status: 781e1aae-023c-470f-b133-a05d726b2b8b → UNDER_REVIEW
+[2026-12-01T12:09:28.687Z] console:log: 📨 WebSocket message received: {type: CLAIM_STATUS_CHANGED, claimId: 781e1aae-023c-470f-b133-a05d726b2b8b, newStatus: SUBMITTED, oldStatus: UNDER_REVIEW, timestamp: 2026-12-01T12:09:28.226474012Z}
+[2026-12-01T12:09:28.688Z] console:log: 🔄 Processing WebSocket message: CLAIM_STATUS_CHANGED for claim: 781e1aae-023c-470f-b133-a05d726b2b8b isAdmin: false
+[2026-12-01T12:09:28.689Z] console:log: ✨ Updating claim status: 781e1aae-023c-470f-b133-a05d726b2b8b → SUBMITTED
+[2026-12-01T12:09:29.520Z] Screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-dashboard-totals-and-cache-behavior-match-api-data\2026-12-01T12-09-29-394Z_final.png
+[2026-12-01T12:09:29.788Z] Trace saved: ..\playwright-output\api-claims-api-Claims-API--d31d0-che-behavior-match-API-data-chromium\trace.zip
+[2026-12-01T12:09:29.789Z] Completed test with status: failed
+Playwright screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-dashboard-totals-and-cache-behavior-match-api-data\screenshot-1.png
+Playwright screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-dashboard-totals-and-cache-behavior-match-api-data\screenshot-2.png
+Video saved: Videos\api-claims-api-spec-js-claims-api-coverage-dashboard-totals-and-cache-behavior-match-api-data\video.webm

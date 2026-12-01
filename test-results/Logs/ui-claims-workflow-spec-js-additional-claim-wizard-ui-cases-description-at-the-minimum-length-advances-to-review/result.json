@@ -1,0 +1,28 @@
+{
+  "testId": "11029c7d42931dffc4e3-73adea392597fd9bdf32",
+  "title": "description at the minimum length advances to review",
+  "titlePath": [
+    "ui\\claims-workflow.spec.js",
+    "Additional claim wizard UI cases",
+    "description at the minimum length advances to review"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\claims-workflow.spec.js",
+  "line": 145,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 3554,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-description-at-the-minimum-length-advances-to-review\\test.log",
+    "screenshots": [
+      "2026-12-01T12-10-58-452Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-claims-workflow-Additio-38b37-m-length-advances-to-review-chromium\\trace.zip",
+    "video": "Videos\\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-description-at-the-minimum-length-advances-to-review\\video.webm"
+  }
+}

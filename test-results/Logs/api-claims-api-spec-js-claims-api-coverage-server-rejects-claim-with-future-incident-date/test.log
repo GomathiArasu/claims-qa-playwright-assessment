@@ -1,0 +1,11 @@
+[2026-12-01T12:08:44.260Z] Starting test: server rejects claim with future incident date
+[2026-12-01T12:08:44.820Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:08:44.993Z] console:log: [HMR] connected
+[2026-12-01T12:08:45.779Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:08:45.856Z] console:log: [HMR] connected
+[2026-12-01T12:08:45.954Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:08:46.693Z] Screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-future-incident-date\2026-12-01T12-08-46-586Z_final.png
+[2026-12-01T12:08:46.937Z] Trace saved: ..\playwright-output\api-claims-api-Claims-API--618e5-m-with-future-incident-date-chromium\trace.zip
+[2026-12-01T12:08:46.937Z] Completed test with status: failed
+Playwright screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-future-incident-date\screenshot-1.png
+Video saved: Videos\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-future-incident-date\video.webm

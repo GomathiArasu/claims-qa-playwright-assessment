@@ -1,0 +1,12 @@
+[2026-12-01T12:09:55.346Z] Starting test: authenticated websocket reconnects after a network interruption
+[2026-12-01T12:09:55.936Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:56.128Z] console:log: [HMR] connected
+[2026-12-01T12:09:56.953Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:57.048Z] console:log: [HMR] connected
+[2026-12-01T12:09:57.239Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:58.355Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:58.999Z] Screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-authenticated-websocket-reconnects-after-a-network-interruption\2026-12-01T12-09-58-878Z_final.png
+[2026-12-01T12:09:59.395Z] Trace saved: ..\playwright-output\ui-admin-flow-Admin-workfl-f2449-fter-a-network-interruption-chromium\trace.zip
+[2026-12-01T12:09:59.396Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-authenticated-websocket-reconnects-after-a-network-interruption\screenshot-1.png
+Video saved: Videos\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-authenticated-websocket-reconnects-after-a-network-interruption\video.webm

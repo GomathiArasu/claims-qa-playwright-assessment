@@ -1,0 +1,11 @@
+[2026-12-01T12:08:48.957Z] Starting test: server rejects claim with short description
+[2026-12-01T12:08:49.850Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:08:50.066Z] console:log: [HMR] connected
+[2026-12-01T12:08:50.966Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:08:51.049Z] console:log: [HMR] connected
+[2026-12-01T12:08:51.130Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:08:51.945Z] Screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-short-description\2026-12-01T12-08-51-816Z_final.png
+[2026-12-01T12:08:52.271Z] Trace saved: ..\playwright-output\api-claims-api-Claims-API--444c9-laim-with-short-description-chromium\trace.zip
+[2026-12-01T12:08:52.272Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-short-description\screenshot-1.png
+Video saved: Videos\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-short-description\video.webm

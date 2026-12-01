@@ -1,0 +1,15 @@
+[2026-12-01T12:11:07.537Z] Starting test: server validation errors are shown on the review step
+[2026-12-01T12:11:08.011Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:11:08.213Z] console:log: [HMR] connected
+[2026-12-01T12:11:08.962Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:11:09.027Z] console:log: [HMR] connected
+[2026-12-01T12:11:09.159Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:11:09.675Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:11:09.767Z] console:log: [HMR] connected
+[2026-12-01T12:11:09.877Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:11:10.298Z] console:error: Failed to load resource: the server responded with a status of 400 (Bad Request)
+[2026-12-01T12:11:10.607Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-server-validation-errors-are-shown-on-the-review-step\2026-12-01T12-11-10-510Z_final.png
+[2026-12-01T12:11:10.860Z] Trace saved: ..\playwright-output\ui-claims-workflow-Additio-f499a-re-shown-on-the-review-step-chromium\trace.zip
+[2026-12-01T12:11:10.860Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-server-validation-errors-are-shown-on-the-review-step\screenshot-1.png
+Video saved: Videos\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-server-validation-errors-are-shown-on-the-review-step\video.webm

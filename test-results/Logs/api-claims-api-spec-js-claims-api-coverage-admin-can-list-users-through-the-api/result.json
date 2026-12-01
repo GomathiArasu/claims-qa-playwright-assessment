@@ -1,0 +1,28 @@
+{
+  "testId": "70e18bc6b1facb2f5717-94952ced0f2f1330860e",
+  "title": "admin can list users through the API",
+  "titlePath": [
+    "api\\claims-api.spec.js",
+    "Claims API coverage",
+    "admin can list users through the API"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\api\\claims-api.spec.js",
+  "line": 109,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 2169,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\api-claims-api-spec-js-claims-api-coverage-admin-can-list-users-through-the-api\\test.log",
+    "screenshots": [
+      "2026-12-01T12-09-07-477Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\api-claims-api-Claims-API--41d8c--list-users-through-the-API-chromium\\trace.zip",
+    "video": "Videos\\api-claims-api-spec-js-claims-api-coverage-admin-can-list-users-through-the-api\\video.webm"
+  }
+}

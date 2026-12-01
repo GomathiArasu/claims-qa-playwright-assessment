@@ -1,0 +1,11 @@
+[2026-12-01T12:08:55.894Z] Starting test: server rejects claim with short incident location
+[2026-12-01T12:08:56.477Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:08:56.679Z] console:log: [HMR] connected
+[2026-12-01T12:08:57.604Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:08:57.692Z] console:log: [HMR] connected
+[2026-12-01T12:08:57.794Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:08:58.544Z] Screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-short-incident-location\2026-12-01T12-08-58-452Z_final.png
+[2026-12-01T12:08:58.754Z] Trace saved: ..\playwright-output\api-claims-api-Claims-API--2ff51-ith-short-incident-location-chromium\trace.zip
+[2026-12-01T12:08:58.755Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-short-incident-location\screenshot-1.png
+Video saved: Videos\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-short-incident-location\video.webm

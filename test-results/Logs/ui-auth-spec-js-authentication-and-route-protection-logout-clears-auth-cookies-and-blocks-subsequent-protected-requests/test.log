@@ -1,0 +1,14 @@
+[2026-12-01T12:10:14.074Z] Starting test: logout clears auth cookies and blocks subsequent protected requests
+[2026-12-01T12:10:14.632Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:14.795Z] console:log: [HMR] connected
+[2026-12-01T12:10:15.530Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:15.603Z] console:log: [HMR] connected
+[2026-12-01T12:10:15.704Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:16.126Z] console:error: Failed to load resource: the server responded with a status of 403 (Forbidden)
+[2026-12-01T12:10:16.276Z] console:log: [Fast Refresh] rebuilding
+[2026-12-01T12:10:16.278Z] console:log: [Fast Refresh] done in 114ms
+[2026-12-01T12:10:16.900Z] Screenshot saved: Screenshots\ui-auth-spec-js-authentication-and-route-protection-logout-clears-auth-cookies-and-blocks-subsequent-protected-requests\2026-12-01T12-10-16-801Z_final.png
+[2026-12-01T12:10:17.154Z] Trace saved: ..\playwright-output\ui-auth-Authentication-and-a3294-bsequent-protected-requests-chromium\trace.zip
+[2026-12-01T12:10:17.154Z] Completed test with status: failed
+Playwright screenshot saved: Screenshots\ui-auth-spec-js-authentication-and-route-protection-logout-clears-auth-cookies-and-blocks-subsequent-protected-requests\screenshot-1.png
+Video saved: Videos\ui-auth-spec-js-authentication-and-route-protection-logout-clears-auth-cookies-and-blocks-subsequent-protected-requests\video.webm

@@ -1,0 +1,20 @@
+[2026-12-01T12:10:23.433Z] Starting test: claimant submits a valid claim through the wizard
+[2026-12-01T12:10:23.914Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:24.071Z] console:log: [HMR] connected
+[2026-12-01T12:10:24.827Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:24.911Z] console:log: [HMR] connected
+[2026-12-01T12:10:25.024Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:25.584Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:25.657Z] console:log: [HMR] connected
+[2026-12-01T12:10:25.792Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:25.938Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-claimant-submits-a-valid-claim-through-the-wizard\2026-12-01T12-10-25-779Z_after-login.png
+[2026-12-01T12:10:26.173Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-claimant-submits-a-valid-claim-through-the-wizard\2026-12-01T12-10-26-044Z_step-1-filled.png
+[2026-12-01T12:10:26.392Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-claimant-submits-a-valid-claim-through-the-wizard\2026-12-01T12-10-26-282Z_step-2-filled.png
+[2026-12-01T12:10:26.607Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-claimant-submits-a-valid-claim-through-the-wizard\2026-12-01T12-10-26-512Z_review-step.png
+[2026-12-01T12:10:26.861Z] requestfailed: http://localhost:3101/claims?_rsc=yz7qn :: net::ERR_ABORTED
+[2026-12-01T12:10:28.039Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-claimant-submits-a-valid-claim-through-the-wizard\2026-12-01T12-10-27-905Z_after-submit.png
+[2026-12-01T12:10:28.232Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-claimant-submits-a-valid-claim-through-the-wizard\2026-12-01T12-10-28-125Z_final.png
+[2026-12-01T12:10:28.806Z] Trace saved: ..\playwright-output\ui-claims-workflow-Claim-c-35116-id-claim-through-the-wizard-chromium\trace.zip
+[2026-12-01T12:10:28.806Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-claimant-submits-a-valid-claim-through-the-wizard\screenshot-1.png
+Video saved: Videos\ui-claims-workflow-spec-js-claim-creation-and-validation-claimant-submits-a-valid-claim-through-the-wizard\video.webm

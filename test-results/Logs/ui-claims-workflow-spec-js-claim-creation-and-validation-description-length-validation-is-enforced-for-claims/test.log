@@ -1,0 +1,15 @@
+[2026-12-01T12:10:33.088Z] Starting test: description length validation is enforced for claims
+[2026-12-01T12:10:33.630Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:33.773Z] console:log: [HMR] connected
+[2026-12-01T12:10:34.508Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:34.585Z] console:log: [HMR] connected
+[2026-12-01T12:10:34.690Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:35.241Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:35.336Z] console:log: [HMR] connected
+[2026-12-01T12:10:35.461Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:35.944Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-description-length-validation-is-enforced-for-claims\2026-12-01T12-10-35-794Z_description-validation.png
+[2026-12-01T12:10:36.139Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-description-length-validation-is-enforced-for-claims\2026-12-01T12-10-36-032Z_final.png
+[2026-12-01T12:10:36.356Z] Trace saved: ..\playwright-output\ui-claims-workflow-Claim-c-e625a-tion-is-enforced-for-claims-chromium\trace.zip
+[2026-12-01T12:10:36.357Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-description-length-validation-is-enforced-for-claims\screenshot-1.png
+Video saved: Videos\ui-claims-workflow-spec-js-claim-creation-and-validation-description-length-validation-is-enforced-for-claims\video.webm

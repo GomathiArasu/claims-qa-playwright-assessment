@@ -13,7 +13,7 @@ The app includes:
 - Kafka/WebSocket realtime updates
 - admin vs claimant-specific routes and behaviors
 
-The corresponding Playwright automation implementation is located under the project framework folder. It includes UI, API, and WebSocket checks. A shared fixture creates a per-test folder under `test-results` for every spec, containing a result summary, log, screenshots, trace, and Playwright video. The admin-flow and claim-workflow specs also capture labeled screenshots at key steps.
+The corresponding Playwright automation implementation is located under the project framework folder. It includes UI, API, and WebSocket checks. A shared fixture creates per-test folders under `test-results/Logs`, `test-results/Screenshots`, and `test-results/Videos`; existing folders for a test are replaced when it starts. Playwright trace and other diagnostic output remain in its generated per-test folders under `playwright-output`. The admin-flow and claim-workflow specs also capture labeled screenshots at key steps.
 
 ## Live validation evidence
 The live comparison stack used for these checks is UI `http://localhost:3101`, BFF `http://localhost:8190`, and Claims Service `http://localhost:8181`. Playwright tests authenticate through the UI using the configured role fixtures.
@@ -26,7 +26,7 @@ Observed in live runs:
 - Valid admin status changes and realtime delivery work.
 - The logout UI redirects to `/login`, but the access and refresh cookies remain; a subsequent protected `/api/claims` request returns `200`.
 - Submitting a future-dated claim returns `500` instead of the documented validation response `400`.
-- A non-owner request to fetch a claim returns `500` instead of `403`.
+- A targeted 2026-12-01 claimant-A/claimant-B request for a claim returns `500` instead of `403`.
 - An illegal `REJECTED -> APPROVED` transition returns `500` instead of `400`.
 - Repeated dashboard stats requests report `cacheHit: false`; totals matched the list endpoints in the same run.
 
@@ -46,7 +46,7 @@ Likelihood below reflects only the observed test/source evidence; it is not a st
 | Risk | Likelihood evidence | Impact | Priority |
 |---|---|---|---|
 | Logout leaves a valid authenticated session | Reproduced in the logout test | High: a user who logs out remains able to use protected APIs | P0 |
-| Claim validation and non-owner errors are translated to `500` | Reproduced for a future date and a non-owner request | Medium: client errors become server errors and break API contract handling | P0 |
+| Claim validation and non-owner errors are translated to `500` | Reproduced for a future date; claimant B's request for claimant A's claim returned 500 in a targeted rerun | Medium: client errors become server errors and break API contract handling | P0 |
 | Illegal claim status transition returns `500` | Reproduced; claim remained in `REJECTED` | Medium: expected rule rejection is mapped to a server error; state remained unchanged in this run | P0 |
 | Dashboard cache does not report a hit | Repeatedly reproduced; requests returned fresh counts | Medium: expected cache path/invalidation behavior is unavailable | P1 |
 | WebSocket accepts a query-string token | Source code observation; valid-token exposure not tested | High potential impact if URLs are logged or exposed | P1 investigation |
@@ -76,7 +76,7 @@ The first set of tests should cover:
 - realtime updates
 
 ## Automation results
-The current framework discovers 38 tests in four spec files. The latest full live run on 2026-11-30 completed with 33 passed and 5 failed. Playwright configuration uses one worker and zero retries.
+The current framework discovers 38 tests in four spec files. Retained full-suite artifacts dated 2026-12-01 show 33 passed and 5 failed: API 10/14, authentication 5/6, admin/realtime 6/6, and claim workflow 12/12. The earlier 2026-11-30 full run also recorded 33 passed and 5 failed. A targeted claimant-A/claimant-B rerun on 2026-12-01 returned HTTP 500 instead of the expected 403. Playwright configuration uses one worker and zero retries.
 
 | Suite | Result | Observed failures |
 |---|---:|---|
@@ -85,7 +85,7 @@ The current framework discovers 38 tests in four spec files. The latest full liv
 | Admin/dashboard/realtime (`admin-flow.spec.js`) | 6 passed of 6 | None in this run |
 | Claim workflow (`claims-workflow.spec.js`) | 12 passed of 12 | None in this run |
 
-**Full-suite result: 33 passed, 5 failed out of 38.** There was no retry (`retries: 0`). The five failures are the four API cases above and logout/session invalidation. The detailed steps and contract comparisons are in [Playwright-Test-Case-Inventory.txt](./Playwright-Test-Case-Inventory.txt); the current defect log is [assessment-defect-log.md](./assessment-defect-log.md).
+**Latest retained full-suite result: 33 passed, 5 failed out of 38 on 2026-12-01.** There was no retry (`retries: 0`). The targeted API-12 rerun also failed on the 500-versus-403 response. Detailed steps and contract comparisons are in [Playwright-Test-Case-Inventory.txt](./Playwright-Test-Case-Inventory.txt); standardized live records are in [Defect-Log-Standardized.md](./Defect-Log-Standardized.md), and source-review risks remain in [assessment-defect-log.md](./assessment-defect-log.md).
 
 The best use of time is to automate the strong risk triggers first and avoid broad low-value coverage.
 
@@ -93,7 +93,7 @@ The best use of time is to automate the strong risk triggers first and avoid bro
 1. Fix logout/session invalidation and verify that protected requests fail after logout.
 2. Correct BFF/Claims Service error mapping for claim validation, ownership denial, and illegal status transitions.
 3. Investigate the observed dashboard cache misses and verify repeat, stale, and bypass behavior. A specific Redis deserialization cause is not confirmed by the latest test output.
-4. Confirm two-claimant ownership behavior with a second claimant fixture.
+4. Correct the BFF error mapping for non-owner requests, then rerun API-12 with two claimant identities.
 5. Treat the WebSocket query-token fallback as a separate code-review security concern and validate its intended auth policy.
 
 ## Conclusion

@@ -1,0 +1,41 @@
+[2026-12-01T12:09:31.866Z] Starting test: admin can update a submitted claim to under review
+[2026-12-01T12:09:32.726Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:32.942Z] console:log: [HMR] connected
+[2026-12-01T12:09:33.772Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:33.838Z] console:log: [HMR] connected
+[2026-12-01T12:09:33.943Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:34.415Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:34.500Z] console:log: [HMR] connected
+[2026-12-01T12:09:34.643Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:35.023Z] Screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-admin-can-update-a-submitted-claim-to-under-review\2026-12-01T12-09-34-816Z_claim-form-step-1.png
+[2026-12-01T12:09:35.250Z] Screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-admin-can-update-a-submitted-claim-to-under-review\2026-12-01T12-09-35-126Z_claim-form-step-2.png
+[2026-12-01T12:09:35.422Z] Screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-admin-can-update-a-submitted-claim-to-under-review\2026-12-01T12-09-35-334Z_claim-review-step.png
+[2026-12-01T12:09:35.608Z] Screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-admin-can-update-a-submitted-claim-to-under-review\2026-12-01T12-09-35-497Z_claim-submitted.png
+[2026-12-01T12:09:35.697Z] console:log: [Fast Refresh] rebuilding
+[2026-12-01T12:09:35.704Z] console:log: [Fast Refresh] done in 113ms
+[2026-12-01T12:09:36.373Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:36.463Z] console:log: [HMR] connected
+[2026-12-01T12:09:37.265Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:37.335Z] console:log: [HMR] connected
+[2026-12-01T12:09:37.398Z] console:log: Fetching dashboard stats...
+[2026-12-01T12:09:37.429Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:37.463Z] console:log: Dashboard stats received: {totalUsers: 4, totalClaims: 106, claimsByStatus: Object, cacheHit: false, queryTimeMs: 17}
+[2026-12-01T12:09:37.465Z] console:log: Dashboard store updated successfully
+[2026-12-01T12:09:37.847Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:37.915Z] console:log: [HMR] connected
+[2026-12-01T12:09:37.993Z] console:log: Fetching admin claims with params: {}
+[2026-12-01T12:09:38.021Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:38.108Z] console:log: Admin claims received: [Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object]
+[2026-12-01T12:09:38.109Z] console:log: Admin claims store updated successfully
+[2026-12-01T12:09:39.433Z] console:log: 📨 WebSocket message received: {type: CLAIM_STATUS_CHANGED, claimId: 80cb3f99-0fb3-47d3-ba6a-c386c3d6f6ad, newStatus: UNDER_REVIEW, oldStatus: SUBMITTED, timestamp: 2026-12-01T12:09:39.269052444Z}
+[2026-12-01T12:09:39.434Z] console:log: 🔄 Processing WebSocket message: CLAIM_STATUS_CHANGED for claim: 80cb3f99-0fb3-47d3-ba6a-c386c3d6f6ad isAdmin: true
+[2026-12-01T12:09:39.434Z] console:log: ✨ Updating claim status: 80cb3f99-0fb3-47d3-ba6a-c386c3d6f6ad → UNDER_REVIEW
+[2026-12-01T12:09:39.435Z] console:log: Fetching admin claims with params: {}
+[2026-12-01T12:09:39.583Z] console:log: Admin claims received: [Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object, Object]
+[2026-12-01T12:09:39.584Z] console:log: Admin claims store updated successfully
+[2026-12-01T12:09:39.878Z] Screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-admin-can-update-a-submitted-claim-to-under-review\2026-12-01T12-09-39-472Z_admin-status-update.png
+[2026-12-01T12:09:40.165Z] Screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-admin-can-update-a-submitted-claim-to-under-review\2026-12-01T12-09-40-005Z_final.png
+[2026-12-01T12:09:41.087Z] Trace saved: ..\playwright-output\ui-admin-flow-Admin-workfl-cef8c-itted-claim-to-under-review-chromium\trace.zip
+[2026-12-01T12:09:41.088Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-admin-can-update-a-submitted-claim-to-under-review\screenshot-1.png
+Video saved: Videos\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-admin-can-update-a-submitted-claim-to-under-review\video.webm

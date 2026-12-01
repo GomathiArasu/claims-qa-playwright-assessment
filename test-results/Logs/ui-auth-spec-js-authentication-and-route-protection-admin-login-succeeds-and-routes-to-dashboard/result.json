@@ -1,0 +1,28 @@
+{
+  "testId": "2ebdd61f397d04caf574-64672f25766560f82f45",
+  "title": "admin login succeeds and routes to dashboard",
+  "titlePath": [
+    "ui\\auth.spec.js",
+    "Authentication and route protection",
+    "admin login succeeds and routes to dashboard"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\auth.spec.js",
+  "line": 8,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 2298,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-auth-spec-js-authentication-and-route-protection-admin-login-succeeds-and-routes-to-dashboard\\test.log",
+    "screenshots": [
+      "2026-12-01T12-10-03-970Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-auth-Authentication-and-7dfdb-eds-and-routes-to-dashboard-chromium\\trace.zip",
+    "video": "Videos\\ui-auth-spec-js-authentication-and-route-protection-admin-login-succeeds-and-routes-to-dashboard\\video.webm"
+  }
+}

@@ -1,0 +1,11 @@
+[2026-12-01T12:08:31.049Z] Starting test: claimant can list claims through the API
+[2026-12-01T12:08:32.080Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:08:32.415Z] console:log: [HMR] connected
+[2026-12-01T12:08:33.628Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:08:33.712Z] console:log: [HMR] connected
+[2026-12-01T12:08:33.802Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:08:34.606Z] Screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-claimant-can-list-claims-through-the-api\2026-12-01T12-08-34-461Z_final.png
+[2026-12-01T12:08:34.881Z] Trace saved: ..\playwright-output\api-claims-api-Claims-API--21807-list-claims-through-the-API-chromium\trace.zip
+[2026-12-01T12:08:34.882Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-claimant-can-list-claims-through-the-api\screenshot-1.png
+Video saved: Videos\api-claims-api-spec-js-claims-api-coverage-claimant-can-list-claims-through-the-api\video.webm

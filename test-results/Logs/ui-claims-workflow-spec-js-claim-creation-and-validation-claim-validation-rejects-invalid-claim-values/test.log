@@ -1,0 +1,15 @@
+[2026-12-01T12:10:29.511Z] Starting test: claim validation rejects invalid claim values
+[2026-12-01T12:10:30.045Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:30.202Z] console:log: [HMR] connected
+[2026-12-01T12:10:30.902Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:30.980Z] console:log: [HMR] connected
+[2026-12-01T12:10:31.079Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:31.691Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:31.815Z] console:log: [HMR] connected
+[2026-12-01T12:10:31.878Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:32.254Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-claim-validation-rejects-invalid-claim-values\2026-12-01T12-10-32-093Z_invalid-values.png
+[2026-12-01T12:10:32.470Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-claim-validation-rejects-invalid-claim-values\2026-12-01T12-10-32-358Z_final.png
+[2026-12-01T12:10:32.653Z] Trace saved: ..\playwright-output\ui-claims-workflow-Claim-c-08fc3-ejects-invalid-claim-values-chromium\trace.zip
+[2026-12-01T12:10:32.654Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-claim-validation-rejects-invalid-claim-values\screenshot-1.png
+Video saved: Videos\ui-claims-workflow-spec-js-claim-creation-and-validation-claim-validation-rejects-invalid-claim-values\video.webm

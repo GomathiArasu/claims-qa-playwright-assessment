@@ -1,0 +1,11 @@
+[2026-12-01T12:10:04.628Z] Starting test: claimant login succeeds and routes to claims page
+[2026-12-01T12:10:05.162Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:05.327Z] console:log: [HMR] connected
+[2026-12-01T12:10:06.049Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:06.126Z] console:log: [HMR] connected
+[2026-12-01T12:10:06.252Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:07.066Z] Screenshot saved: Screenshots\ui-auth-spec-js-authentication-and-route-protection-claimant-login-succeeds-and-routes-to-claims-page\2026-12-01T12-10-06-901Z_final.png
+[2026-12-01T12:10:07.272Z] Trace saved: ..\playwright-output\ui-auth-Authentication-and-bcf9a-s-and-routes-to-claims-page-chromium\trace.zip
+[2026-12-01T12:10:07.273Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-auth-spec-js-authentication-and-route-protection-claimant-login-succeeds-and-routes-to-claims-page\screenshot-1.png
+Video saved: Videos\ui-auth-spec-js-authentication-and-route-protection-claimant-login-succeeds-and-routes-to-claims-page\video.webm

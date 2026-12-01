@@ -1,0 +1,21 @@
+[2026-12-01T12:09:45.444Z] Starting test: realtime connection status indicator is visible for authenticated users
+[2026-12-01T12:09:45.937Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:46.128Z] console:log: [HMR] connected
+[2026-12-01T12:09:46.957Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:47.073Z] console:log: [HMR] connected
+[2026-12-01T12:09:47.182Z] console:log: Fetching dashboard stats...
+[2026-12-01T12:09:47.255Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:47.305Z] console:log: Dashboard stats received: {totalUsers: 4, totalClaims: 106, claimsByStatus: Object, cacheHit: false, queryTimeMs: 30}
+[2026-12-01T12:09:47.306Z] console:log: Dashboard store updated successfully
+[2026-12-01T12:09:47.685Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:47.767Z] console:log: [HMR] connected
+[2026-12-01T12:09:47.844Z] console:log: Fetching dashboard stats...
+[2026-12-01T12:09:47.874Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:47.915Z] console:log: Dashboard stats received: {totalUsers: 4, totalClaims: 106, claimsByStatus: Object, cacheHit: false, queryTimeMs: 21}
+[2026-12-01T12:09:47.918Z] console:log: Dashboard store updated successfully
+[2026-12-01T12:09:48.055Z] Screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-realtime-connection-status-indicator-is-visible-for-authenticated-users\2026-12-01T12-09-47-909Z_realtime-status.png
+[2026-12-01T12:09:48.207Z] Screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-realtime-connection-status-indicator-is-visible-for-authenticated-users\2026-12-01T12-09-48-131Z_final.png
+[2026-12-01T12:09:48.398Z] Trace saved: ..\playwright-output\ui-admin-flow-Admin-workfl-a1dd6-ble-for-authenticated-users-chromium\trace.zip
+[2026-12-01T12:09:48.399Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-realtime-connection-status-indicator-is-visible-for-authenticated-users\screenshot-1.png
+Video saved: Videos\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-realtime-connection-status-indicator-is-visible-for-authenticated-users\video.webm

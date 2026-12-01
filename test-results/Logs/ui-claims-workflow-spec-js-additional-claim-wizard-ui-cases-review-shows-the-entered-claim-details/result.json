@@ -1,0 +1,28 @@
+{
+  "testId": "11029c7d42931dffc4e3-86b8b538d82c340fd559",
+  "title": "review shows the entered claim details",
+  "titlePath": [
+    "ui\\claims-workflow.spec.js",
+    "Additional claim wizard UI cases",
+    "review shows the entered claim details"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\claims-workflow.spec.js",
+  "line": 178,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 3373,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-review-shows-the-entered-claim-details\\test.log",
+    "screenshots": [
+      "2026-12-01T12-11-06-591Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-claims-workflow-Additio-5395f-s-the-entered-claim-details-chromium\\trace.zip",
+    "video": "Videos\\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-review-shows-the-entered-claim-details\\video.webm"
+  }
+}

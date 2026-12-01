@@ -1,0 +1,14 @@
+[2026-12-01T12:10:59.230Z] Starting test: wizard navigation preserves incident details and description
+[2026-12-01T12:10:59.848Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:11:00.041Z] console:log: [HMR] connected
+[2026-12-01T12:11:00.719Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:11:00.797Z] console:log: [HMR] connected
+[2026-12-01T12:11:00.890Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:11:01.455Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:11:01.565Z] console:log: [HMR] connected
+[2026-12-01T12:11:01.726Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:11:02.706Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-wizard-navigation-preserves-incident-details-and-description\2026-12-01T12-11-02-605Z_final.png
+[2026-12-01T12:11:02.970Z] Trace saved: ..\playwright-output\ui-claims-workflow-Additio-9f13a-ent-details-and-description-chromium\trace.zip
+[2026-12-01T12:11:02.971Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-wizard-navigation-preserves-incident-details-and-description\screenshot-1.png
+Video saved: Videos\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-wizard-navigation-preserves-incident-details-and-description\video.webm

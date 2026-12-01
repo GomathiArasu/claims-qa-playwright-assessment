@@ -1,0 +1,36 @@
+{
+  "testId": "70e18bc6b1facb2f5717-fd44842feb1504731ebf",
+  "title": "illegal status transition is rejected and claimant sees the persisted status",
+  "titlePath": [
+    "api\\claims-api.spec.js",
+    "Claims API coverage",
+    "illegal status transition is rejected and claimant sees the persisted status"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\api\\claims-api.spec.js",
+  "line": 148,
+  "column": 3,
+  "project": "chromium",
+  "status": "failed",
+  "expectedStatus": "passed",
+  "durationMs": 5805,
+  "retry": 0,
+  "errors": [
+    {
+      "name": "Error",
+      "message": "Error: {\"timestamp\":\"2026-12-01T12:09:19.743Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/admin/claims/be884a15-faf0-43cc-ba06-61f5b85303a4/status\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m500\u001b[39m",
+      "stack": "Error: {\"timestamp\":\"2026-12-01T12:09:19.743Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/admin/claims/be884a15-faf0-43cc-ba06-61f5b85303a4/status\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m500\u001b[39m\n    at C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\api\\claims-api.spec.js:175:58",
+      "location": null
+    }
+  ],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\api-claims-api-spec-js-claims-api-coverage-illegal-status-transition-is-rejected-and-claimant-sees-the-persisted-status\\test.log",
+    "screenshots": [
+      "2026-12-01T12-09-20-665Z_final.png",
+      "screenshot-1.png",
+      "screenshot-2.png"
+    ],
+    "trace": "..\\playwright-output\\api-claims-api-Claims-API--034e5-t-sees-the-persisted-status-chromium\\trace.zip",
+    "video": "Videos\\api-claims-api-spec-js-claims-api-coverage-illegal-status-transition-is-rejected-and-claimant-sees-the-persisted-status\\video.webm"
+  }
+}

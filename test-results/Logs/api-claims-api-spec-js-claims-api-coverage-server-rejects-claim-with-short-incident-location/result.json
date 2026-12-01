@@ -1,0 +1,28 @@
+{
+  "testId": "70e18bc6b1facb2f5717-fdd4caa81f0ecb78c38a",
+  "title": "server rejects claim with short incident location",
+  "titlePath": [
+    "api\\claims-api.spec.js",
+    "Claims API coverage",
+    "server rejects claim with short incident location"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\api\\claims-api.spec.js",
+  "line": 76,
+  "column": 5,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 2764,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-short-incident-location\\test.log",
+    "screenshots": [
+      "2026-12-01T12-08-58-452Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\api-claims-api-Claims-API--2ff51-ith-short-incident-location-chromium\\trace.zip",
+    "video": "Videos\\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-short-incident-location\\video.webm"
+  }
+}

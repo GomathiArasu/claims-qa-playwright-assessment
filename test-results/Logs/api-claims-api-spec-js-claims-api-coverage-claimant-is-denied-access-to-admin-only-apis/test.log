@@ -1,0 +1,11 @@
+[2026-12-01T12:09:02.622Z] Starting test: claimant is denied access to admin-only APIs
+[2026-12-01T12:09:03.151Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:03.320Z] console:log: [HMR] connected
+[2026-12-01T12:09:04.062Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:04.142Z] console:log: [HMR] connected
+[2026-12-01T12:09:04.270Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:04.862Z] Screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-claimant-is-denied-access-to-admin-only-apis\2026-12-01T12-09-04-730Z_final.png
+[2026-12-01T12:09:05.004Z] Trace saved: ..\playwright-output\api-claims-api-Claims-API--ae731-d-access-to-admin-only-APIs-chromium\trace.zip
+[2026-12-01T12:09:05.005Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-claimant-is-denied-access-to-admin-only-apis\screenshot-1.png
+Video saved: Videos\api-claims-api-spec-js-claims-api-coverage-claimant-is-denied-access-to-admin-only-apis\video.webm

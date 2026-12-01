@@ -1,0 +1,7 @@
+[2026-12-01T12:09:59.901Z] Starting test: websocket handshake rejects missing and invalid tokens
+[2026-12-01T12:10:01.316Z] Screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-websocket-handshake-rejects-missing-and-invalid-tokens\2026-12-01T12-10-01-250Z_final.png
+[2026-12-01T12:10:01.332Z] Trace saved: ..\playwright-output\ui-admin-flow-Admin-workfl-356bc--missing-and-invalid-tokens-chromium\trace.zip
+[2026-12-01T12:10:01.332Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-websocket-handshake-rejects-missing-and-invalid-tokens\screenshot-1.png
+Playwright screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-websocket-handshake-rejects-missing-and-invalid-tokens\screenshot-2.png
+Video saved: Videos\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-websocket-handshake-rejects-missing-and-invalid-tokens\video.webm

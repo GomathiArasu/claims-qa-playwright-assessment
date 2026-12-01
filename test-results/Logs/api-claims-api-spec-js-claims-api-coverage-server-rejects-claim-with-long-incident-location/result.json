@@ -1,0 +1,28 @@
+{
+  "testId": "70e18bc6b1facb2f5717-04beb50192d35c189e47",
+  "title": "server rejects claim with long incident location",
+  "titlePath": [
+    "api\\claims-api.spec.js",
+    "Claims API coverage",
+    "server rejects claim with long incident location"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\api\\claims-api.spec.js",
+  "line": 76,
+  "column": 5,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 2761,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-long-incident-location\\test.log",
+    "screenshots": [
+      "2026-12-01T12-09-01-769Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\api-claims-api-Claims-API--149a6-with-long-incident-location-chromium\\trace.zip",
+    "video": "Videos\\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-long-incident-location\\video.webm"
+  }
+}

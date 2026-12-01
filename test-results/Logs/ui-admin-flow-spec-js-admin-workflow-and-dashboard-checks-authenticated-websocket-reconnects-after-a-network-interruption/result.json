@@ -1,0 +1,28 @@
+{
+  "testId": "f661b98dad9bff009dee-c70349ed8954ffd3d4be",
+  "title": "authenticated websocket reconnects after a network interruption",
+  "titlePath": [
+    "ui\\admin-flow.spec.js",
+    "Admin workflow and dashboard checks",
+    "authenticated websocket reconnects after a network interruption"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\admin-flow.spec.js",
+  "line": 150,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 3794,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-authenticated-websocket-reconnects-after-a-network-interruption\\test.log",
+    "screenshots": [
+      "2026-12-01T12-09-58-878Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-admin-flow-Admin-workfl-f2449-fter-a-network-interruption-chromium\\trace.zip",
+    "video": "Videos\\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-authenticated-websocket-reconnects-after-a-network-interruption\\video.webm"
+  }
+}

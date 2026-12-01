@@ -1,0 +1,11 @@
+[2026-12-01T12:08:41.066Z] Starting test: server rejects claim with claim amount above the maximum
+[2026-12-01T12:08:41.593Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:08:41.754Z] console:log: [HMR] connected
+[2026-12-01T12:08:42.768Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:08:42.850Z] console:log: [HMR] connected
+[2026-12-01T12:08:42.943Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:08:43.613Z] Screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-claim-amount-above-the-maximum\2026-12-01T12-08-43-502Z_final.png
+[2026-12-01T12:08:43.800Z] Trace saved: ..\playwright-output\api-claims-api-Claims-API--06450-im-amount-above-the-maximum-chromium\trace.zip
+[2026-12-01T12:08:43.800Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-claim-amount-above-the-maximum\screenshot-1.png
+Video saved: Videos\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-claim-amount-above-the-maximum\video.webm

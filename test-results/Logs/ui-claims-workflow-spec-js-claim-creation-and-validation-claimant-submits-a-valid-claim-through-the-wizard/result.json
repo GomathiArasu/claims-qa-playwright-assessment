@@ -1,0 +1,33 @@
+{
+  "testId": "11029c7d42931dffc4e3-70f8d09453aec119551f",
+  "title": "claimant submits a valid claim through the wizard",
+  "titlePath": [
+    "ui\\claims-workflow.spec.js",
+    "Claim creation and validation",
+    "claimant submits a valid claim through the wizard"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\claims-workflow.spec.js",
+  "line": 35,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 4910,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-claims-workflow-spec-js-claim-creation-and-validation-claimant-submits-a-valid-claim-through-the-wizard\\test.log",
+    "screenshots": [
+      "2026-12-01T12-10-25-779Z_after-login.png",
+      "2026-12-01T12-10-26-044Z_step-1-filled.png",
+      "2026-12-01T12-10-26-282Z_step-2-filled.png",
+      "2026-12-01T12-10-26-512Z_review-step.png",
+      "2026-12-01T12-10-27-905Z_after-submit.png",
+      "2026-12-01T12-10-28-125Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-claims-workflow-Claim-c-35116-id-claim-through-the-wizard-chromium\\trace.zip",
+    "video": "Videos\\ui-claims-workflow-spec-js-claim-creation-and-validation-claimant-submits-a-valid-claim-through-the-wizard\\video.webm"
+  }
+}

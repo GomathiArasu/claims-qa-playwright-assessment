@@ -1,0 +1,29 @@
+{
+  "testId": "11029c7d42931dffc4e3-8694b45059b848a430fe",
+  "title": "claim validation rejects invalid claim values",
+  "titlePath": [
+    "ui\\claims-workflow.spec.js",
+    "Claim creation and validation",
+    "claim validation rejects invalid claim values"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\claims-workflow.spec.js",
+  "line": 57,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 3198,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-claims-workflow-spec-js-claim-creation-and-validation-claim-validation-rejects-invalid-claim-values\\test.log",
+    "screenshots": [
+      "2026-12-01T12-10-32-093Z_invalid-values.png",
+      "2026-12-01T12-10-32-358Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-claims-workflow-Claim-c-08fc3-ejects-invalid-claim-values-chromium\\trace.zip",
+    "video": "Videos\\ui-claims-workflow-spec-js-claim-creation-and-validation-claim-validation-rejects-invalid-claim-values\\video.webm"
+  }
+}

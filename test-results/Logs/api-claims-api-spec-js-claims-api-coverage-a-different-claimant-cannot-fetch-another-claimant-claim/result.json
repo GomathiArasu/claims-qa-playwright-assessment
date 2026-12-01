@@ -1,0 +1,36 @@
+{
+  "testId": "70e18bc6b1facb2f5717-b64001000a2d5a7086e9",
+  "title": "a different claimant cannot fetch another claimant claim",
+  "titlePath": [
+    "api\\claims-api.spec.js",
+    "Claims API coverage",
+    "a different claimant cannot fetch another claimant claim"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\api\\claims-api.spec.js",
+  "line": 121,
+  "column": 3,
+  "project": "chromium",
+  "status": "failed",
+  "expectedStatus": "passed",
+  "durationMs": 3985,
+  "retry": 0,
+  "errors": [
+    {
+      "name": "Error",
+      "message": "Error: {\"timestamp\":\"2026-12-01T12:09:11.608Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/claims/9b4679ee-6924-491c-beb4-7280aa6ec338\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m403\u001b[39m\nReceived: \u001b[31m500\u001b[39m",
+      "stack": "Error: {\"timestamp\":\"2026-12-01T12:09:11.608Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/claims/9b4679ee-6924-491c-beb4-7280aa6ec338\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m403\u001b[39m\nReceived: \u001b[31m500\u001b[39m\n    at C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\api\\claims-api.spec.js:142:55",
+      "location": null
+    }
+  ],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\api-claims-api-spec-js-claims-api-coverage-a-different-claimant-cannot-fetch-another-claimant-claim\\test.log",
+    "screenshots": [
+      "2026-12-01T12-09-12-038Z_final.png",
+      "screenshot-1.png",
+      "screenshot-2.png"
+    ],
+    "trace": "..\\playwright-output\\api-claims-api-Claims-API--ae7a0-etch-another-claimant-claim-chromium\\trace.zip",
+    "video": "Videos\\api-claims-api-spec-js-claims-api-coverage-a-different-claimant-cannot-fetch-another-claimant-claim\\video.webm"
+  }
+}

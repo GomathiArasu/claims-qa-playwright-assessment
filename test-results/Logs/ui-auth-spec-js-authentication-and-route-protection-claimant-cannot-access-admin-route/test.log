@@ -1,0 +1,26 @@
+[2026-12-01T12:10:09.501Z] Starting test: claimant cannot access admin route
+[2026-12-01T12:10:10.017Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:10.189Z] console:log: [HMR] connected
+[2026-12-01T12:10:10.982Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:11.047Z] console:log: [HMR] connected
+[2026-12-01T12:10:11.137Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:11.658Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:11.737Z] console:log: [HMR] connected
+[2026-12-01T12:10:11.822Z] console:log: Fetching dashboard stats...
+[2026-12-01T12:10:11.846Z] console:error: Failed to load resource: the server responded with a status of 403 ()
+[2026-12-01T12:10:11.849Z] console:error: Dashboard fetch error: ResponseError: Response returned an error code
+    at AdminDashboardApi.request (http://localhost:3101/_next/static/chunks/src_d38c48d1._.js:682:15)
+    at async AdminDashboardApi.getDashboardStatsRaw (http://localhost:3101/_next/static/chunks/src_d38c48d1._.js:1786:26)
+    at async AdminDashboardApi.getDashboardStats (http://localhost:3101/_next/static/chunks/src_d38c48d1._.js:1793:26)
+    at async fetchStats (http://localhost:3101/_next/static/chunks/src_d38c48d1._.js:2607:30)
+[2026-12-01T12:10:11.850Z] console:log: ResponseError status: 403
+[2026-12-01T12:10:11.878Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:11.879Z] requestfailed: http://localhost:8190/api/admin/dashboard/stats?bypassCache=false :: net::ERR_ABORTED
+[2026-12-01T12:10:11.981Z] console:log: [Fast Refresh] rebuilding
+[2026-12-01T12:10:11.996Z] console:log: [Fast Refresh] done in 116ms
+[2026-12-01T12:10:12.073Z] requestfailed: http://localhost:3101/claims?_rsc=1obxx :: net::ERR_ABORTED
+[2026-12-01T12:10:13.136Z] Screenshot saved: Screenshots\ui-auth-spec-js-authentication-and-route-protection-claimant-cannot-access-admin-route\2026-12-01T12-10-12-968Z_final.png
+[2026-12-01T12:10:13.617Z] Trace saved: ..\playwright-output\ui-auth-Authentication-and-02109-t-cannot-access-admin-route-chromium\trace.zip
+[2026-12-01T12:10:13.618Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-auth-spec-js-authentication-and-route-protection-claimant-cannot-access-admin-route\screenshot-1.png
+Video saved: Videos\ui-auth-spec-js-authentication-and-route-protection-claimant-cannot-access-admin-route\video.webm

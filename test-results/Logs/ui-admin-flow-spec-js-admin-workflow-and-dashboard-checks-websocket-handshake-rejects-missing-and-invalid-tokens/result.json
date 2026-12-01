@@ -1,0 +1,29 @@
+{
+  "testId": "f661b98dad9bff009dee-2013c2696bbc420035fa",
+  "title": "websocket handshake rejects missing and invalid tokens",
+  "titlePath": [
+    "ui\\admin-flow.spec.js",
+    "Admin workflow and dashboard checks",
+    "websocket handshake rejects missing and invalid tokens"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\admin-flow.spec.js",
+  "line": 190,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 1574,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-websocket-handshake-rejects-missing-and-invalid-tokens\\test.log",
+    "screenshots": [
+      "2026-12-01T12-10-01-250Z_final.png",
+      "screenshot-1.png",
+      "screenshot-2.png"
+    ],
+    "trace": "..\\playwright-output\\ui-admin-flow-Admin-workfl-356bc--missing-and-invalid-tokens-chromium\\trace.zip",
+    "video": "Videos\\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-websocket-handshake-rejects-missing-and-invalid-tokens\\video.webm"
+  }
+}

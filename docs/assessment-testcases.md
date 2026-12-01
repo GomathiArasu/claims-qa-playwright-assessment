@@ -157,14 +157,15 @@ This document lists the highest-value Playwright test cases to automate for the 
 - Coverage note: the current test checks the array response, not claimant ownership of every returned row.
 
 #### TC-CLAIM-10: different claimant cannot fetch another claimant’s claim
-- Precondition: two different user accounts exist with different claims
+- Precondition: claimant A and claimant B have separate accounts; claimant A can create a claim
 - Steps:
-  1. Log in as claimant A
-  2. Attempt to access claimant B’s claim ID
+  1. Log in as claimant A and create a valid claim
+  2. Confirm claimant A can fetch the claim
+  3. In a separate session, log in as claimant B and request claimant A’s claim ID
 - Expected result:
-  - request is denied or access is blocked
-  - unauthorized access is not displayed
-- Coverage note: current automation uses an admin identity as the non-owner, not a second claimant. Claimant-A versus claimant-B isolation remains unverified.
+  - claimant B receives HTTP 403
+  - claim data is not returned to claimant B
+- Coverage note: API-12 now creates the claim as claimant A and requests it as claimant B in a separate context. The targeted 2026-12-01 run returned HTTP 500 instead of the expected 403, so the cross-claimant scenario is covered but failing.
 
 ### 3. Admin status transitions
 
@@ -288,10 +289,10 @@ Playwright discovery currently reports 38 tests in four JavaScript spec files. T
 | `tests/ui/auth.spec.js` | 6 | 5 passed, 1 failed |
 | `tests/ui/claims-workflow.spec.js` | 12 | 12 passed |
 
-The five failures are: future-date API validation (500 instead of 400), non-owner claim fetch (500 instead of 403), illegal status transition (500 instead of 400), dashboard cache-hit/stale assertions, and logout leaving auth cookies usable (protected API returns 200 instead of 401). The other 33 tests passed in that run. See the [defect log](./assessment-defect-log.md) and [full test inventory](./Playwright-Test-Case-Inventory.txt).
+The five failures in the 2026-11-30 full run are: future-date API validation (500 instead of 400), non-owner claim fetch (500 instead of 403), illegal status transition (500 instead of 400), dashboard cache-hit/stale assertions, and logout leaving auth cookies usable (protected API returns 200 instead of 401). A targeted API-12 rerun on 2026-12-01 used two claimant identities and also returned 500 instead of 403. The full suite has not been rerun after the update. See the [defect log](./assessment-defect-log.md) and [full test inventory](./Playwright-Test-Case-Inventory.txt).
 
 Implemented-but-limited coverage:
-- Ownership: one non-owner case exists, but it uses the admin fixture rather than a second claimant.
+- Ownership: claimant-to-claimant isolation is now exercised by API-12; the current live response is 500 instead of the expected 403.
 - Refresh: direct refresh endpoint/cookie assertions exist; natural access-token expiration and automatic retry are not tested.
 - Dashboard totals: compared with users/claims list APIs, not a direct database query.
 - Status transitions: the suite covers SUBMITTED to UNDER_REVIEW and SUBMITTED to REJECTED, plus REJECTED to APPROVED rejection; it does not enumerate every legal/illegal transition.

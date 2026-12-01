@@ -1,0 +1,28 @@
+{
+  "testId": "11029c7d42931dffc4e3-ba97cbdda83ccc6d3b62",
+  "title": "wizard navigation preserves incident details and description",
+  "titlePath": [
+    "ui\\claims-workflow.spec.js",
+    "Additional claim wizard UI cases",
+    "wizard navigation preserves incident details and description"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\claims-workflow.spec.js",
+  "line": 158,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 3473,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-wizard-navigation-preserves-incident-details-and-description\\test.log",
+    "screenshots": [
+      "2026-12-01T12-11-02-605Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-claims-workflow-Additio-9f13a-ent-details-and-description-chromium\\trace.zip",
+    "video": "Videos\\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-wizard-navigation-preserves-incident-details-and-description\\video.webm"
+  }
+}

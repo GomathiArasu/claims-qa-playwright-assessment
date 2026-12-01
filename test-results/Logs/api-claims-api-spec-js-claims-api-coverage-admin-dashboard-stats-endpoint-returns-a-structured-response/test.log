@@ -1,0 +1,14 @@
+[2026-12-01T12:08:35.441Z] Starting test: admin dashboard stats endpoint returns a structured response
+[2026-12-01T12:08:35.918Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:08:36.083Z] console:log: [HMR] connected
+[2026-12-01T12:08:36.817Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:08:36.926Z] console:log: [HMR] connected
+[2026-12-01T12:08:37.011Z] console:log: Fetching dashboard stats...
+[2026-12-01T12:08:37.068Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:08:37.135Z] console:log: Dashboard stats received: {totalUsers: 4, totalClaims: 102, claimsByStatus: Object, cacheHit: false, queryTimeMs: 37}
+[2026-12-01T12:08:37.137Z] console:log: Dashboard store updated successfully
+[2026-12-01T12:08:37.499Z] Screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-admin-dashboard-stats-endpoint-returns-a-structured-response\2026-12-01T12-08-37-312Z_final.png
+[2026-12-01T12:08:37.661Z] Trace saved: ..\playwright-output\api-claims-api-Claims-API--1eb9d-turns-a-structured-response-chromium\trace.zip
+[2026-12-01T12:08:37.662Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-admin-dashboard-stats-endpoint-returns-a-structured-response\screenshot-1.png
+Video saved: Videos\api-claims-api-spec-js-claims-api-coverage-admin-dashboard-stats-endpoint-returns-a-structured-response\video.webm

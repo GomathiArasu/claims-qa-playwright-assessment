@@ -1,0 +1,28 @@
+{
+  "testId": "70e18bc6b1facb2f5717-9f9dbaa148638dc17b89",
+  "title": "claimant is denied access to admin-only APIs",
+  "titlePath": [
+    "api\\claims-api.spec.js",
+    "Claims API coverage",
+    "claimant is denied access to admin-only APIs"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\api\\claims-api.spec.js",
+  "line": 95,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 1989,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\api-claims-api-spec-js-claims-api-coverage-claimant-is-denied-access-to-admin-only-apis\\test.log",
+    "screenshots": [
+      "2026-12-01T12-09-04-730Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\api-claims-api-Claims-API--ae731-d-access-to-admin-only-APIs-chromium\\trace.zip",
+    "video": "Videos\\api-claims-api-spec-js-claims-api-coverage-claimant-is-denied-access-to-admin-only-apis\\video.webm"
+  }
+}

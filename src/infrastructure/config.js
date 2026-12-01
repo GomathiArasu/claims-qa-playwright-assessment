@@ -33,5 +33,14 @@ export const config = {
       },
       role: 'CLAIMANT',
     },
+    claimantB: {
+      get email() {
+        return requiredCredential('CLAIMANT_B_EMAIL');
+      },
+      get password() {
+        return requiredCredential('CLAIMANT_B_PASSWORD');
+      },
+      role: 'CLAIMANT',
+    },
   },
 };

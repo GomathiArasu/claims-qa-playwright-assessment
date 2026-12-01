@@ -3,6 +3,7 @@ import { users } from '../support/fixtures/users.js';
 import { LoginPage } from '../support/page-objects/loginPage.js';
 import { getCsrfHeaders, validClaimPayload } from '../support/apiTestHelpers.js';
 import { CLAIM_STATUS, CLAIM_TEST_DATA, incidentDateFromToday } from '../support/claimTestData.js';
+import { config } from '../../src/infrastructure/config.js';
 
 async function loginAndReturnPage(page, user) {
   const loginPage = new LoginPage(page);
@@ -117,7 +118,7 @@ test.describe('Claims API coverage', () => {
     ]));
   });
 
-  test('a non-owner cannot fetch a claimant claim', async ({ page, browser }) => {
+  test('a different claimant cannot fetch another claimant claim', async ({ page, browser }) => {
     await loginAndReturnPage(page, users.claimant);
 
     const createResponse = await submitClaim(page);
@@ -128,19 +129,19 @@ test.describe('Claims API coverage', () => {
     const ownClaimResponse = await page.request.get(`/api/claims/${createdClaim.claimId}`);
     expect(ownClaimResponse.status()).toBe(200);
 
-    const adminContext = await browser.newContext();
+    const claimantBContext = await browser.newContext({ baseURL: config.appUrl });
     try {
-      const adminPage = await adminContext.newPage();
-      await loginAndReturnPage(adminPage, users.admin);
+      const claimantBPage = await claimantBContext.newPage();
+      await loginAndReturnPage(claimantBPage, users.claimantB);
 
-      const nonOwnerResponse = await adminPage.request.get(
+      const nonOwnerResponse = await claimantBPage.request.get(
         `/api/claims/${createdClaim.claimId}`,
         { failOnStatusCode: false }
       );
       const nonOwnerBody = await nonOwnerResponse.text();
       expect(nonOwnerResponse.status(), nonOwnerBody).toBe(403);
     } finally {
-      await adminContext.close();
+      await claimantBContext.close();
     }
   });
 

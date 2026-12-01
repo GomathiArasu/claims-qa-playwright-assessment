@@ -1,0 +1,28 @@
+{
+  "testId": "2ebdd61f397d04caf574-e1a6832abd057c6b196f",
+  "title": "claimant login succeeds and routes to claims page",
+  "titlePath": [
+    "ui\\auth.spec.js",
+    "Authentication and route protection",
+    "claimant login succeeds and routes to claims page"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\auth.spec.js",
+  "line": 17,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 2474,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-auth-spec-js-authentication-and-route-protection-claimant-login-succeeds-and-routes-to-claims-page\\test.log",
+    "screenshots": [
+      "2026-12-01T12-10-06-901Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-auth-Authentication-and-bcf9a-s-and-routes-to-claims-page-chromium\\trace.zip",
+    "video": "Videos\\ui-auth-spec-js-authentication-and-route-protection-claimant-login-succeeds-and-routes-to-claims-page\\video.webm"
+  }
+}

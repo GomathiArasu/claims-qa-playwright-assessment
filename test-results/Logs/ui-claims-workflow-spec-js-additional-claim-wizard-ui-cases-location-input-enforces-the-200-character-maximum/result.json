@@ -1,0 +1,28 @@
+{
+  "testId": "11029c7d42931dffc4e3-e497a5006c120f29a545",
+  "title": "location input enforces the 200-character maximum",
+  "titlePath": [
+    "ui\\claims-workflow.spec.js",
+    "Additional claim wizard UI cases",
+    "location input enforces the 200-character maximum"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\claims-workflow.spec.js",
+  "line": 124,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 3194,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-location-input-enforces-the-200-character-maximum\\test.log",
+    "screenshots": [
+      "2026-12-01T12-10-50-813Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-claims-workflow-Additio-9be22-s-the-200-character-maximum-chromium\\trace.zip",
+    "video": "Videos\\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-location-input-enforces-the-200-character-maximum\\video.webm"
+  }
+}

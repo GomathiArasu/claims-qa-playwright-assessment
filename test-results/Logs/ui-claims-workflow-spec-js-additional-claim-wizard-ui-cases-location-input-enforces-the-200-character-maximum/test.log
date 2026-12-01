@@ -1,0 +1,14 @@
+[2026-12-01T12:10:47.853Z] Starting test: location input enforces the 200-character maximum
+[2026-12-01T12:10:48.424Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:48.607Z] console:log: [HMR] connected
+[2026-12-01T12:10:49.448Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:49.526Z] console:log: [HMR] connected
+[2026-12-01T12:10:49.640Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:50.199Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:50.290Z] console:log: [HMR] connected
+[2026-12-01T12:10:50.454Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:50.902Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-location-input-enforces-the-200-character-maximum\2026-12-01T12-10-50-813Z_final.png
+[2026-12-01T12:10:51.087Z] Trace saved: ..\playwright-output\ui-claims-workflow-Additio-9be22-s-the-200-character-maximum-chromium\trace.zip
+[2026-12-01T12:10:51.087Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-location-input-enforces-the-200-character-maximum\screenshot-1.png
+Video saved: Videos\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-location-input-enforces-the-200-character-maximum\video.webm

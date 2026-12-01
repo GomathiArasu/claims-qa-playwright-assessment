@@ -1,0 +1,9 @@
+[2026-12-01T12:10:07.745Z] Starting test: invalid login is rejected
+[2026-12-01T12:10:08.285Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:08.445Z] console:log: [HMR] connected
+[2026-12-01T12:10:08.793Z] console:error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[2026-12-01T12:10:08.959Z] Screenshot saved: Screenshots\ui-auth-spec-js-authentication-and-route-protection-invalid-login-is-rejected\2026-12-01T12-10-08-866Z_final.png
+[2026-12-01T12:10:09.036Z] Trace saved: ..\playwright-output\ui-auth-Authentication-and-765d2-n-invalid-login-is-rejected-chromium\trace.zip
+[2026-12-01T12:10:09.036Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-auth-spec-js-authentication-and-route-protection-invalid-login-is-rejected\screenshot-1.png
+Video saved: Videos\ui-auth-spec-js-authentication-and-route-protection-invalid-login-is-rejected\video.webm

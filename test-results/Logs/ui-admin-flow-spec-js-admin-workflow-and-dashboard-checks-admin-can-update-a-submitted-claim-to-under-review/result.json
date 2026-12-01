@@ -1,0 +1,33 @@
+{
+  "testId": "f661b98dad9bff009dee-b0d08d41693a8737b57b",
+  "title": "admin can update a submitted claim to under review",
+  "titlePath": [
+    "ui\\admin-flow.spec.js",
+    "Admin workflow and dashboard checks",
+    "admin can update a submitted claim to under review"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\admin-flow.spec.js",
+  "line": 20,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 8348,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-admin-can-update-a-submitted-claim-to-under-review\\test.log",
+    "screenshots": [
+      "2026-12-01T12-09-34-816Z_claim-form-step-1.png",
+      "2026-12-01T12-09-35-126Z_claim-form-step-2.png",
+      "2026-12-01T12-09-35-334Z_claim-review-step.png",
+      "2026-12-01T12-09-35-497Z_claim-submitted.png",
+      "2026-12-01T12-09-39-472Z_admin-status-update.png",
+      "2026-12-01T12-09-40-005Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-admin-flow-Admin-workfl-cef8c-itted-claim-to-under-review-chromium\\trace.zip",
+    "video": "Videos\\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-admin-can-update-a-submitted-claim-to-under-review\\video.webm"
+  }
+}

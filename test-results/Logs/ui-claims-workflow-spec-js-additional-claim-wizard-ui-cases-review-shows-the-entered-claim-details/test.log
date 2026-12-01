@@ -1,0 +1,14 @@
+[2026-12-01T12:11:03.402Z] Starting test: review shows the entered claim details
+[2026-12-01T12:11:04.034Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:11:04.212Z] console:log: [HMR] connected
+[2026-12-01T12:11:05.058Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:11:05.129Z] console:log: [HMR] connected
+[2026-12-01T12:11:05.233Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:11:05.865Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:11:05.964Z] console:log: [HMR] connected
+[2026-12-01T12:11:06.087Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:11:06.686Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-review-shows-the-entered-claim-details\2026-12-01T12-11-06-591Z_final.png
+[2026-12-01T12:11:06.923Z] Trace saved: ..\playwright-output\ui-claims-workflow-Additio-5395f-s-the-entered-claim-details-chromium\trace.zip
+[2026-12-01T12:11:06.924Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-review-shows-the-entered-claim-details\screenshot-1.png
+Video saved: Videos\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-review-shows-the-entered-claim-details\video.webm

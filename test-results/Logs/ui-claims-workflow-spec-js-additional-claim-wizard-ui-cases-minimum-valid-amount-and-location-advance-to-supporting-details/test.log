@@ -1,0 +1,14 @@
+[2026-12-01T12:10:51.556Z] Starting test: minimum valid amount and location advance to supporting details
+[2026-12-01T12:10:52.033Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:52.318Z] console:log: [HMR] connected
+[2026-12-01T12:10:53.056Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:53.123Z] console:log: [HMR] connected
+[2026-12-01T12:10:53.203Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:53.819Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:53.871Z] console:log: [HMR] connected
+[2026-12-01T12:10:53.982Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:54.438Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-minimum-valid-amount-and-location-advance-to-supporting-details\2026-12-01T12-10-54-339Z_final.png
+[2026-12-01T12:10:54.643Z] Trace saved: ..\playwright-output\ui-claims-workflow-Additio-8aa49-vance-to-supporting-details-chromium\trace.zip
+[2026-12-01T12:10:54.643Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-minimum-valid-amount-and-location-advance-to-supporting-details\screenshot-1.png
+Video saved: Videos\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-minimum-valid-amount-and-location-advance-to-supporting-details\video.webm

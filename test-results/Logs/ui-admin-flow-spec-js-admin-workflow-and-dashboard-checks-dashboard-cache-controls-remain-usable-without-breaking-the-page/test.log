@@ -1,0 +1,28 @@
+[2026-12-01T12:09:41.608Z] Starting test: dashboard cache controls remain usable without breaking the page
+[2026-12-01T12:09:42.266Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:42.577Z] console:log: [HMR] connected
+[2026-12-01T12:09:43.282Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:43.356Z] console:log: [HMR] connected
+[2026-12-01T12:09:43.411Z] console:log: Fetching dashboard stats...
+[2026-12-01T12:09:43.453Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:43.494Z] console:log: Dashboard stats received: {totalUsers: 4, totalClaims: 106, claimsByStatus: Object, cacheHit: false, queryTimeMs: 19}
+[2026-12-01T12:09:43.505Z] console:log: Dashboard store updated successfully
+[2026-12-01T12:09:43.826Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:43.894Z] console:log: [HMR] connected
+[2026-12-01T12:09:43.963Z] console:log: Fetching dashboard stats...
+[2026-12-01T12:09:43.991Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:44.011Z] console:log: Dashboard stats received: {totalUsers: 4, totalClaims: 106, claimsByStatus: Object, cacheHit: false, queryTimeMs: 17}
+[2026-12-01T12:09:44.012Z] console:log: Dashboard store updated successfully
+[2026-12-01T12:09:44.061Z] console:log: Fetching dashboard stats...
+[2026-12-01T12:09:44.113Z] console:log: Dashboard stats received: {totalUsers: 4, totalClaims: 106, claimsByStatus: Object, cacheHit: false, queryTimeMs: 14}
+[2026-12-01T12:09:44.114Z] console:log: Dashboard store updated successfully
+[2026-12-01T12:09:44.268Z] Screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-dashboard-cache-controls-remain-usable-without-breaking-the-page\2026-12-01T12-09-44-131Z_dashboard-cache-load.png
+[2026-12-01T12:09:44.343Z] console:log: Fetching dashboard stats...
+[2026-12-01T12:09:44.382Z] console:log: Dashboard stats received: {totalUsers: 4, totalClaims: 106, claimsByStatus: Object, cacheHit: false, queryTimeMs: 9}
+[2026-12-01T12:09:44.384Z] console:log: Dashboard store updated successfully
+[2026-12-01T12:09:44.440Z] Screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-dashboard-cache-controls-remain-usable-without-breaking-the-page\2026-12-01T12-09-44-341Z_dashboard-cache-flush.png
+[2026-12-01T12:09:44.676Z] Screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-dashboard-cache-controls-remain-usable-without-breaking-the-page\2026-12-01T12-09-44-556Z_final.png
+[2026-12-01T12:09:44.901Z] Trace saved: ..\playwright-output\ui-admin-flow-Admin-workfl-b1539-e-without-breaking-the-page-chromium\trace.zip
+[2026-12-01T12:09:44.901Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-dashboard-cache-controls-remain-usable-without-breaking-the-page\screenshot-1.png
+Video saved: Videos\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-dashboard-cache-controls-remain-usable-without-breaking-the-page\video.webm

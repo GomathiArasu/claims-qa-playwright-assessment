@@ -1,0 +1,47 @@
+{
+  "testId": "2ebdd61f397d04caf574-9572e37078f0e2e05ea2",
+  "title": "logout clears auth cookies and blocks subsequent protected requests",
+  "titlePath": [
+    "ui\\auth.spec.js",
+    "Authentication and route protection",
+    "logout clears auth cookies and blocks subsequent protected requests"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\auth.spec.js",
+  "line": 47,
+  "column": 3,
+  "project": "chromium",
+  "status": "failed",
+  "expectedStatus": "passed",
+  "durationMs": 2944,
+  "retry": 0,
+  "errors": [
+    {
+      "name": "Error",
+      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"access_token\"\u001b[39m\nReceived array:     \u001b[31m[\u001b[7m\"access_token\"\u001b[27m, \"refresh_token\", \"XSRF-TOKEN\"]\u001b[39m",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"access_token\"\u001b[39m\nReceived array:     \u001b[31m[\u001b[7m\"access_token\"\u001b[27m, \"refresh_token\", \"XSRF-TOKEN\"]\u001b[39m\n    at C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\auth.spec.js:61:70",
+      "location": null
+    },
+    {
+      "name": "Error",
+      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"refresh_token\"\u001b[39m\nReceived array:     \u001b[31m[\"access_token\", \u001b[7m\"refresh_token\"\u001b[27m, \"XSRF-TOKEN\"]\u001b[39m",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m\"refresh_token\"\u001b[39m\nReceived array:     \u001b[31m[\"access_token\", \u001b[7m\"refresh_token\"\u001b[27m, \"XSRF-TOKEN\"]\u001b[39m\n    at C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\auth.spec.js:62:70",
+      "location": null
+    },
+    {
+      "name": "Error",
+      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m401\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+      "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m401\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\auth.spec.js:67:45",
+      "location": null
+    }
+  ],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-auth-spec-js-authentication-and-route-protection-logout-clears-auth-cookies-and-blocks-subsequent-protected-requests\\test.log",
+    "screenshots": [
+      "2026-12-01T12-10-16-801Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-auth-Authentication-and-a3294-bsequent-protected-requests-chromium\\trace.zip",
+    "video": "Videos\\ui-auth-spec-js-authentication-and-route-protection-logout-clears-auth-cookies-and-blocks-subsequent-protected-requests\\video.webm"
+  }
+}

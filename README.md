@@ -46,6 +46,8 @@ playwright-qa-framework/
 │  └─ support/
 │     ├─ fixtures/
 │     │  └─ users.js
+│     ├─ artifactPaths.js
+│     ├─ artifactReporter.js
 │     ├─ page-objects/
 │     │  ├─ loginPage.js
 │     │  ├─ claimsPage.js
@@ -58,15 +60,23 @@ playwright-qa-framework/
 │     │  └─ element-selectors.xml
 │     ├─ test.js
 │     └─ testArtifacts.js
-├─ test-results/
-│  └─ <per-test-output-folder>/
-│     ├─ result.json
-│     ├─ test.log
-│     ├─ screenshots/
-│     ├─ trace.zip
-│     └─ video.webm
+├─ test-results/            # categorized per-test evidence (kept in Git)
+│  ├─ Logs/<test-case-name>/
+│  │  ├─ test.log
+│  │  └─ result.json
+│  ├─ Screenshots/<test-case-name>/
+│  └─ Videos/<test-case-name>/
+├─ playwright-output/
+│  └─ <Playwright-generated-test-output-folder>/
+│     └─ trace.zip and Playwright diagnostics
 ├─ playwright-report/        # generated HTML report
 └─ docs/
+   ├─ Framework-Architecture.md
+   ├─ Framework-Architecture.docx
+   ├─ Defect-Log-Standardized.md
+   ├─ Defect-Log-Standardized.docx
+   ├─ Client-Presentation-Guide.txt
+   ├─ AI-Prompt-Journal.md
    ├─ ai-working-journal.md
    ├─ assessment-overview.md
    ├─ assessment-test-strategy.md
@@ -102,10 +112,10 @@ playwright-qa-framework/
 - claimant can list claims through the API (the test checks for HTTP 200 and an array response; it does not independently verify claim ownership)
 - admin dashboard stats endpoint returns data
 - exact claim validation boundaries and role authorization
-- admin user listing, non-owner claim fetch (using an admin identity), and allowed/illegal status transitions
+- admin user listing, claimant-A/claimant-B claim ownership, and allowed/illegal status transitions
 - dashboard totals, cache flush/hit, bypass-cache, and stale/fresh comparisons
 
-The suite currently discovers 38 tests in four spec files: 14 API tests and 24 UI tests. The latest full live run on 2026-11-30 completed with 33 passed and 5 failed; it was run before the shared artifact-fixture change. Three focused tests passed after that change, but the full suite has not yet been rerun. The detailed results and reproduced issues are documented in [the assessment overview](./docs/assessment-overview.md) and [defect log](./docs/assessment-defect-log.md).
+The suite currently discovers 38 tests in four spec files: 14 API tests and 24 UI tests. The retained full-suite artifacts from 2026-12-01 show 33 passed and 5 failed with retries disabled; the earlier 2026-11-30 run also recorded 33 passed and 5 failed. The cross-claimant case returned HTTP 500 instead of the expected 403. See the [assessment overview](./docs/assessment-overview.md), [standardized live defect log](./docs/Defect-Log-Standardized.md), and [assessment defect log](./docs/assessment-defect-log.md).
 
 The 38-test count refers only to this Playwright suite; it does not include tests from other project packages.
 
@@ -117,35 +127,38 @@ From the project folder:
 cd "C:\Users\aspir\Documents\tech-assess-qa\tech-assess-qa\demo-app\code\playwright-qa-framework"
 
 # Create .env from the safe template and set valid local test credentials before running tests.
+# API-12 also requires a second claimant in CLAIMANT_B_EMAIL / CLAIMANT_B_PASSWORD.
 Copy-Item .env.example .env
 
 # run all UI tests
-npx.cmd playwright test tests/ui --reporter=line
+npx.cmd playwright test tests/ui
 
 # run all API tests
-npx.cmd playwright test tests/api --reporter=line
+npx.cmd playwright test tests/api
 
 # run all tests
-npx.cmd playwright test --reporter=line
+npx.cmd playwright test
 
 # headed mode
-npx.cmd playwright test tests/ui --headed --reporter=line
+npx.cmd playwright test tests/ui --headed
 ```
 
 Default execution is headless. Use `--headed` to open the browser visually.
 
 ## Artifact output structure
 
-Each test writes evidence into its own Playwright-generated folder under `test-results/`. Folder names include the spec/test title and a unique identifier. Each folder contains:
+Each test creates a folder named from its full test title under each of `test-results/Logs/`, `test-results/Screenshots/`, and `test-results/Videos/`. Existing folders for that test are deleted and recreated when the test starts. The output contains:
 
-- `result.json` — test identity, status, duration, errors, and artifact references
-- `test.log` — browser console messages, page errors, failed requests, and artifact-capture notes
-- `screenshots/` — final screenshot and any explicitly captured workflow steps
-- `trace.zip` — trace for the test
-- `video.webm` — recorded test video
-- Playwright-generated screenshots and error context when applicable
+- `test-results/Logs/<test-case-name>/test.log` — browser console messages, page errors, failed requests, and artifact-capture notes
+- `test-results/Logs/<test-case-name>/result.json` — test identity, status, duration, errors, and artifact references
+- `test-results/Screenshots/<test-case-name>/` — final, explicitly captured workflow, and Playwright failure screenshots
+- `test-results/Videos/<test-case-name>/video.webm` — recorded test video when available
 
-Playwright refreshes `test-results/` for each run, so a filtered run leaves folders only for the tests selected in that run. The HTML report is generated separately under `playwright-report/`.
+Playwright trace and other diagnostic output remain in Playwright-generated per-test folders under `playwright-output/`. The HTML report is generated separately under `playwright-report/`.
+
+The categorized `test-results/Logs`, `test-results/Screenshots`, and `test-results/Videos` folders are intentionally not ignored so assessment evidence can be committed. `test-results/.last-run.json`, `.env`, `playwright-output/`, and `playwright-report/` remain ignored. Review artifacts for customer data, credentials, or other sensitive information before sharing or committing them.
+
+On Windows, some full test-title artifact paths exceed the default path limit. If Git reports a filename-too-long error, enable long paths for this repository with `git config core.longpaths true`.
 
 ## Notes
 - The app must be running locally before executing tests.

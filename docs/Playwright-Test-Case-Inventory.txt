@@ -1,5 +1,5 @@
 CLAIMS APPLICATION - PLAYWRIGHT TEST CASE INVENTORY
-Evidence date: 2026-11-30
+Evidence date: 2026-12-01
 Purpose: List every test currently discovered by the JavaScript Playwright framework, the actions performed, expected behavior, and latest live result.
 
 ======================================================================
@@ -10,12 +10,12 @@ Framework root:
   playwright-qa-framework
 
 Full-suite command:
-  npx.cmd playwright test --reporter=list
+  npx.cmd playwright test
 
 Discovery:
   38 tests in 4 spec files; Chromium project; one worker; retries disabled.
 
-Latest full live run:
+Latest retained full-suite results (2026-12-01; per-test artifacts written approximately 17:38-17:40 local time):
   33 passed, 5 failed.
 
 Suite results:
@@ -28,6 +28,14 @@ The shared live browser page was at:
   http://localhost:3101/login?redirect=%2Fclaims
 
 The tests use configured local role fixtures. Credentials are intentionally not reproduced here.
+
+Earlier full live run (2026-11-30):
+  33 passed, 5 failed.
+
+Targeted API-12 rerun (2026-12-01):
+  The updated test used two distinct claimant accounts. It failed because the
+  second claimant's GET /api/claims/{claimId} returned HTTP 500 instead of the
+  documented HTTP 403.
 
 How to interpret status:
   PASS means the test's Playwright assertions passed in the full run.
@@ -64,7 +72,13 @@ Automation sources:
 
 Failure evidence:
   Playwright's full and focused run output records expected/received values.
-  Each test writes a result.json summary, test.log, screenshots, and trace.zip in its own folder under test-results/. Playwright saves video.webm in that folder. Failed tests also include Playwright error-context and failure screenshots. The specific failed assertions are reproduced in section 7 below.
+  Each test writes result.json and test.log under
+  test-results/Logs/<test-case-name>/, screenshots under
+  test-results/Screenshots/<test-case-name>/, and video.webm under
+  test-results/Videos/<test-case-name>/ when available. Existing folders for
+  that test are replaced at test start. Traces remain in Playwright-generated
+  folders under playwright-output/. The specific
+  failed assertions are reproduced in section 7 below.
 
 ======================================================================
 3. API TESTS (14)
@@ -175,17 +189,16 @@ Actions:
 Why:
   Verifies the privileged users endpoint works for an authorized role and returns expected data.
 
-API-12 - A non-owner cannot fetch a claimant claim
+API-12 - A different claimant cannot fetch another claimant's claim
 Result: FAIL
 Actions:
-  1. Log in as claimant and create a valid claim.
+  1. Log in as claimant A and create a valid claim.
   2. Confirm the owner can fetch that claim (HTTP 200).
-  3. In a separate browser context, log in as admin and request the same GET /api/claims/{claimId}.
-  4. Expect HTTP 403 for the non-owner request.
+  3. In a separate browser context, log in as claimant B and request the same GET /api/claims/{claimId}.
+  4. Expect HTTP 403 for claimant B.
 Observed:
-  HTTP 500 with a generic Internal Server Error body; expected 403.
-Scope limitation:
-  The non-owner identity in this test is the admin fixture, not a second claimant. This is evidence for the tested ownership/error-mapping path, but does not prove claimant-A versus claimant-B isolation.
+  The claimant-B request returned HTTP 500; expected 403. The test now exercises
+  claimant-A versus claimant-B isolation with separate authenticated contexts.
 Contract/defect reference:
   bff-api.yml, GET /api/claims/{claimId}, 403 Forbidden when the claim belongs to a different user.
   See defect D-03 in section 7 of this document.
@@ -217,7 +230,7 @@ Actions:
   8. Request stats with bypassCache=true and expect fresh counts.
   9. Restore claim status and flush cache in cleanup.
 Observed:
-  Baseline totals matched the list APIs and the flush/bypass operations returned successful responses. Repeated and post-update normal reads returned cacheHit=false rather than true. In the focused live run, the expected stale counts were SUBMITTED=58 and UNDER_REVIEW=10; the normal post-update response instead reflected SUBMITTED=57 and UNDER_REVIEW=11. These counts are a time-specific data snapshot, not constants.
+  Baseline totals matched the list APIs and the flush/bypass operations returned successful responses. Repeated and post-update normal reads returned cacheHit=false rather than true. In the retained 2026-12-01 full-suite result, the expected cached counts were REJECTED=18, SUBMITTED=74, UNDER_REVIEW=13; the post-update normal response instead reflected REJECTED=18, SUBMITTED=73, UNDER_REVIEW=14. These counts are a time-specific data snapshot, not constants.
 Contract/defect reference:
   bff-api.yml, GET /api/admin/dashboard/stats: results are cached; bypassCache=true forces fresh data; response includes cacheHit.
   See defect D-05 in section 7 of this document.
@@ -489,11 +502,10 @@ Severity: Medium (authorization response contract; access was denied)
 Expected:
   GET /api/claims/{claimId} returns 403 for a non-owner.
 Observed:
-  HTTP 500 Internal Server Error; no claim payload was returned by the observed response.
+  On the 2026-12-01 targeted rerun, claimant B received HTTP 500 instead of 403
+  when requesting claimant A's claim. No claim payload was returned.
 Why this is a defect:
   The request is denied, but the BFF response violates its documented 403 contract and hides an authorization outcome as a server error.
-Scope note:
-  The current automated test uses an admin identity as the non-owner. A second claimant identity is needed to complete the specific claimant-A/claimant-B scenario.
 Source clue:
   ClaimsServiceAdapter.getClaim converts a downstream 403 into IllegalStateException, consistent with the observed generic 500.
 
@@ -525,7 +537,8 @@ Severity is based on demonstrated impact in this local run; it is not a statisti
 8. KNOWN COVERAGE LIMITS
 ======================================================================
 
-1. The non-owner API test uses admin, not a second claimant. Claimant-to-claimant isolation remains unverified.
+1. API-12 now uses two claimant identities and separate sessions. Its targeted
+   rerun still fails on the HTTP 500 versus 403 response mapping.
 2. Refresh is tested by directly calling /api/auth/refresh and asserting cookies; the test does not wait for real access-token expiry.
 3. The UI server-error presentation case uses a mocked 400 response.
 4. WebSocket handshake coverage checks that missing and invalid tokens do not reach open. It does not test whether a valid query-string token is accepted or leaked.

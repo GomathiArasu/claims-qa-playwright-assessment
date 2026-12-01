@@ -14,10 +14,11 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   retries: 0,
-  outputDir: 'test-results',
+  outputDir: 'playwright-output',
   reporter: [
     ['list'],
     ['html', { open: 'never', outputFolder: 'playwright-report' }],
+    ['./tests/support/artifactReporter.js'],
   ],
   use: {
     baseURL: process.env.APP_URL || 'http://localhost:3001',

@@ -1,0 +1,35 @@
+{
+  "testId": "70e18bc6b1facb2f5717-3366553001d3c3a52145",
+  "title": "server rejects claim with future incident date",
+  "titlePath": [
+    "api\\claims-api.spec.js",
+    "Claims API coverage",
+    "server rejects claim with future incident date"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\api\\claims-api.spec.js",
+  "line": 76,
+  "column": 5,
+  "project": "chromium",
+  "status": "failed",
+  "expectedStatus": "passed",
+  "durationMs": 2486,
+  "retry": 0,
+  "errors": [
+    {
+      "name": "Error",
+      "message": "Error: {\"timestamp\":\"2026-12-01T12:08:46.392Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/claims\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m500\u001b[39m",
+      "stack": "Error: {\"timestamp\":\"2026-12-01T12:08:46.392Z\",\"status\":500,\"error\":\"Internal Server Error\",\"path\":\"/api/claims\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m500\u001b[39m\n    at C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\api\\claims-api.spec.js:86:52",
+      "location": null
+    }
+  ],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-future-incident-date\\test.log",
+    "screenshots": [
+      "2026-12-01T12-08-46-586Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\api-claims-api-Claims-API--618e5-m-with-future-incident-date-chromium\\trace.zip",
+    "video": "Videos\\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-future-incident-date\\video.webm"
+  }
+}

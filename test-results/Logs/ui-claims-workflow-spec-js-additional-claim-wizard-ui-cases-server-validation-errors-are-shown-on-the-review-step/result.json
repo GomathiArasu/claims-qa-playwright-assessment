@@ -1,0 +1,28 @@
+{
+  "testId": "11029c7d42931dffc4e3-56576bd8399e4ce09452",
+  "title": "server validation errors are shown on the review step",
+  "titlePath": [
+    "ui\\claims-workflow.spec.js",
+    "Additional claim wizard UI cases",
+    "server validation errors are shown on the review step"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\claims-workflow.spec.js",
+  "line": 192,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 3238,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-server-validation-errors-are-shown-on-the-review-step\\test.log",
+    "screenshots": [
+      "2026-12-01T12-11-10-510Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-claims-workflow-Additio-f499a-re-shown-on-the-review-step-chromium\\trace.zip",
+    "video": "Videos\\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-server-validation-errors-are-shown-on-the-review-step\\video.webm"
+  }
+}

@@ -1,0 +1,14 @@
+[2026-12-01T12:10:41.071Z] Starting test: step one keeps Next disabled until the required fields are valid
+[2026-12-01T12:10:41.548Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:41.717Z] console:log: [HMR] connected
+[2026-12-01T12:10:42.579Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:42.647Z] console:log: [HMR] connected
+[2026-12-01T12:10:42.748Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:43.289Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:43.390Z] console:log: [HMR] connected
+[2026-12-01T12:10:43.510Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:43.718Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-step-one-keeps-next-disabled-until-the-required-fields-are-valid\2026-12-01T12-10-43-634Z_final.png
+[2026-12-01T12:10:43.877Z] Trace saved: ..\playwright-output\ui-claims-workflow-Additio-be35e-e-required-fields-are-valid-chromium\trace.zip
+[2026-12-01T12:10:43.878Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-step-one-keeps-next-disabled-until-the-required-fields-are-valid\screenshot-1.png
+Video saved: Videos\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-step-one-keeps-next-disabled-until-the-required-fields-are-valid\video.webm

@@ -1,0 +1,12 @@
+[2026-12-01T12:09:08.117Z] Starting test: a different claimant cannot fetch another claimant claim
+[2026-12-01T12:09:08.688Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:08.864Z] console:log: [HMR] connected
+[2026-12-01T12:09:09.603Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:09.687Z] console:log: [HMR] connected
+[2026-12-01T12:09:09.774Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:12.304Z] Screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-a-different-claimant-cannot-fetch-another-claimant-claim\2026-12-01T12-09-12-038Z_final.png
+[2026-12-01T12:09:12.559Z] Trace saved: ..\playwright-output\api-claims-api-Claims-API--ae7a0-etch-another-claimant-claim-chromium\trace.zip
+[2026-12-01T12:09:12.560Z] Completed test with status: failed
+Playwright screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-a-different-claimant-cannot-fetch-another-claimant-claim\screenshot-1.png
+Playwright screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-a-different-claimant-cannot-fetch-another-claimant-claim\screenshot-2.png
+Video saved: Videos\api-claims-api-spec-js-claims-api-coverage-a-different-claimant-cannot-fetch-another-claimant-claim\video.webm

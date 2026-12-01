@@ -1,0 +1,29 @@
+{
+  "testId": "f661b98dad9bff009dee-9800e8b0a2a8e8c11ab5",
+  "title": "claimant receives the admin status change over the authenticated websocket",
+  "titlePath": [
+    "ui\\admin-flow.spec.js",
+    "Admin workflow and dashboard checks",
+    "claimant receives the admin status change over the authenticated websocket"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\admin-flow.spec.js",
+  "line": 81,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 4974,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-claimant-receives-the-admin-status-change-over-the-authenticated-websocket\\test.log",
+    "screenshots": [
+      "2026-12-01T12-09-54-182Z_final.png",
+      "screenshot-1.png",
+      "screenshot-2.png"
+    ],
+    "trace": "..\\playwright-output\\ui-admin-flow-Admin-workfl-b0fb4-the-authenticated-websocket-chromium\\trace.zip",
+    "video": "Videos\\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-claimant-receives-the-admin-status-change-over-the-authenticated-websocket\\video.webm"
+  }
+}

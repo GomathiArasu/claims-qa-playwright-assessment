@@ -1,0 +1,28 @@
+{
+  "testId": "11029c7d42931dffc4e3-eb33cc93cc1433266a97",
+  "title": "step one keeps Next disabled until the required fields are valid",
+  "titlePath": [
+    "ui\\claims-workflow.spec.js",
+    "Additional claim wizard UI cases",
+    "step one keeps Next disabled until the required fields are valid"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\claims-workflow.spec.js",
+  "line": 107,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 2798,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-step-one-keeps-next-disabled-until-the-required-fields-are-valid\\test.log",
+    "screenshots": [
+      "2026-12-01T12-10-43-634Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-claims-workflow-Additio-be35e-e-required-fields-are-valid-chromium\\trace.zip",
+    "video": "Videos\\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-step-one-keeps-next-disabled-until-the-required-fields-are-valid\\video.webm"
+  }
+}

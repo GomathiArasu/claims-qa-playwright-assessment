@@ -1,0 +1,30 @@
+{
+  "testId": "f661b98dad9bff009dee-2d38f63fd540eb5d056c",
+  "title": "dashboard cache controls remain usable without breaking the page",
+  "titlePath": [
+    "ui\\admin-flow.spec.js",
+    "Admin workflow and dashboard checks",
+    "dashboard cache controls remain usable without breaking the page"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\admin-flow.spec.js",
+  "line": 51,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 3218,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-dashboard-cache-controls-remain-usable-without-breaking-the-page\\test.log",
+    "screenshots": [
+      "2026-12-01T12-09-44-131Z_dashboard-cache-load.png",
+      "2026-12-01T12-09-44-341Z_dashboard-cache-flush.png",
+      "2026-12-01T12-09-44-556Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-admin-flow-Admin-workfl-b1539-e-without-breaking-the-page-chromium\\trace.zip",
+    "video": "Videos\\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-dashboard-cache-controls-remain-usable-without-breaking-the-page\\video.webm"
+  }
+}

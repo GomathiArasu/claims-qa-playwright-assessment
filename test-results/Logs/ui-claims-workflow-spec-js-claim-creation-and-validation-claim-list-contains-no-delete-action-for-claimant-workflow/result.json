@@ -1,0 +1,29 @@
+{
+  "testId": "11029c7d42931dffc4e3-33d8724ac7a15ba23674",
+  "title": "claim list contains no delete action for claimant workflow",
+  "titlePath": [
+    "ui\\claims-workflow.spec.js",
+    "Claim creation and validation",
+    "claim list contains no delete action for claimant workflow"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\claims-workflow.spec.js",
+  "line": 94,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 3591,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-claims-workflow-spec-js-claim-creation-and-validation-claim-list-contains-no-delete-action-for-claimant-workflow\\test.log",
+    "screenshots": [
+      "2026-12-01T12-10-39-931Z_no-delete-control.png",
+      "2026-12-01T12-10-40-190Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-claims-workflow-Claim-c-0c21f-ction-for-claimant-workflow-chromium\\trace.zip",
+    "video": "Videos\\ui-claims-workflow-spec-js-claim-creation-and-validation-claim-list-contains-no-delete-action-for-claimant-workflow\\video.webm"
+  }
+}

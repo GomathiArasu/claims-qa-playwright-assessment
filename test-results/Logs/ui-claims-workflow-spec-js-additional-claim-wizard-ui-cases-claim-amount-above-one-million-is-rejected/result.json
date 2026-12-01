@@ -1,0 +1,28 @@
+{
+  "testId": "11029c7d42931dffc4e3-fd23070e539da20bcd66",
+  "title": "claim amount above one million is rejected",
+  "titlePath": [
+    "ui\\claims-workflow.spec.js",
+    "Additional claim wizard UI cases",
+    "claim amount above one million is rejected"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\claims-workflow.spec.js",
+  "line": 113,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 2790,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-claim-amount-above-one-million-is-rejected\\test.log",
+    "screenshots": [
+      "2026-12-01T12-10-46-879Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-claims-workflow-Additio-513dd-ove-one-million-is-rejected-chromium\\trace.zip",
+    "video": "Videos\\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-claim-amount-above-one-million-is-rejected\\video.webm"
+  }
+}

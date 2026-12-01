@@ -1,0 +1,14 @@
+[2026-12-01T12:10:44.263Z] Starting test: claim amount above one million is rejected
+[2026-12-01T12:10:44.798Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:44.967Z] console:log: [HMR] connected
+[2026-12-01T12:10:45.694Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:45.764Z] console:log: [HMR] connected
+[2026-12-01T12:10:45.868Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:46.357Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:46.443Z] console:log: [HMR] connected
+[2026-12-01T12:10:46.574Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:47.007Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-claim-amount-above-one-million-is-rejected\2026-12-01T12-10-46-879Z_final.png
+[2026-12-01T12:10:47.300Z] Trace saved: ..\playwright-output\ui-claims-workflow-Additio-513dd-ove-one-million-is-rejected-chromium\trace.zip
+[2026-12-01T12:10:47.301Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-claim-amount-above-one-million-is-rejected\screenshot-1.png
+Video saved: Videos\ui-claims-workflow-spec-js-additional-claim-wizard-ui-cases-claim-amount-above-one-million-is-rejected\video.webm

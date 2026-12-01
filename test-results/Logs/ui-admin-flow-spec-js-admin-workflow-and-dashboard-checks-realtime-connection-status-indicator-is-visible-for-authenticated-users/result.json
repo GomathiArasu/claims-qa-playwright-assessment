@@ -1,0 +1,29 @@
+{
+  "testId": "f661b98dad9bff009dee-dd1f3d7e58d3cd212f40",
+  "title": "realtime connection status indicator is visible for authenticated users",
+  "titlePath": [
+    "ui\\admin-flow.spec.js",
+    "Admin workflow and dashboard checks",
+    "realtime connection status indicator is visible for authenticated users"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\admin-flow.spec.js",
+  "line": 69,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 3030,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-realtime-connection-status-indicator-is-visible-for-authenticated-users\\test.log",
+    "screenshots": [
+      "2026-12-01T12-09-47-909Z_realtime-status.png",
+      "2026-12-01T12-09-48-131Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-admin-flow-Admin-workfl-a1dd6-ble-for-authenticated-users-chromium\\trace.zip",
+    "video": "Videos\\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-realtime-connection-status-indicator-is-visible-for-authenticated-users\\video.webm"
+  }
+}

@@ -1,0 +1,17 @@
+[2026-12-01T12:10:36.820Z] Starting test: claim list contains no delete action for claimant workflow
+[2026-12-01T12:10:37.559Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:37.738Z] console:log: [HMR] connected
+[2026-12-01T12:10:38.501Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:38.584Z] console:log: [HMR] connected
+[2026-12-01T12:10:38.688Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:39.322Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:39.385Z] console:log: [HMR] connected
+[2026-12-01T12:10:39.508Z] console:log: [Fast Refresh] rebuilding
+[2026-12-01T12:10:39.511Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:39.913Z] console:log: [Fast Refresh] done in 529ms
+[2026-12-01T12:10:40.098Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-claim-list-contains-no-delete-action-for-claimant-workflow\2026-12-01T12-10-39-931Z_no-delete-control.png
+[2026-12-01T12:10:40.295Z] Screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-claim-list-contains-no-delete-action-for-claimant-workflow\2026-12-01T12-10-40-190Z_final.png
+[2026-12-01T12:10:40.605Z] Trace saved: ..\playwright-output\ui-claims-workflow-Claim-c-0c21f-ction-for-claimant-workflow-chromium\trace.zip
+[2026-12-01T12:10:40.605Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-claims-workflow-spec-js-claim-creation-and-validation-claim-list-contains-no-delete-action-for-claimant-workflow\screenshot-1.png
+Video saved: Videos\ui-claims-workflow-spec-js-claim-creation-and-validation-claim-list-contains-no-delete-action-for-claimant-workflow\video.webm

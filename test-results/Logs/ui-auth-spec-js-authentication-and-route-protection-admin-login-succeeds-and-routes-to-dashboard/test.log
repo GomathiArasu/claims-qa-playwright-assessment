@@ -1,0 +1,14 @@
+[2026-12-01T12:10:01.921Z] Starting test: admin login succeeds and routes to dashboard
+[2026-12-01T12:10:02.694Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:02.866Z] console:log: [HMR] connected
+[2026-12-01T12:10:03.626Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:03.695Z] console:log: [HMR] connected
+[2026-12-01T12:10:03.758Z] console:log: Fetching dashboard stats...
+[2026-12-01T12:10:03.802Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:03.827Z] console:log: Dashboard stats received: {totalUsers: 4, totalClaims: 107, claimsByStatus: Object, cacheHit: false, queryTimeMs: 20}
+[2026-12-01T12:10:03.829Z] console:log: Dashboard store updated successfully
+[2026-12-01T12:10:04.051Z] Screenshot saved: Screenshots\ui-auth-spec-js-authentication-and-route-protection-admin-login-succeeds-and-routes-to-dashboard\2026-12-01T12-10-03-970Z_final.png
+[2026-12-01T12:10:04.161Z] Trace saved: ..\playwright-output\ui-auth-Authentication-and-7dfdb-eds-and-routes-to-dashboard-chromium\trace.zip
+[2026-12-01T12:10:04.162Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-auth-spec-js-authentication-and-route-protection-admin-login-succeeds-and-routes-to-dashboard\screenshot-1.png
+Video saved: Videos\ui-auth-spec-js-authentication-and-route-protection-admin-login-succeeds-and-routes-to-dashboard\video.webm

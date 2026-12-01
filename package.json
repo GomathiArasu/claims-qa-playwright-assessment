@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
-    "test:clean": "rimraf test-results playwright-report .playwright && playwright test",
+    "test:clean": "rimraf test-results playwright-output playwright-report .playwright && playwright test",
     "test:ui": "playwright test tests/ui",
     "test:ui-mode": "playwright test --ui --ui-host 127.0.0.1 --ui-port 9323",
     "test:api": "playwright test tests/api",

@@ -1,18 +1,17 @@
 import fs from 'fs';
 import path from 'path';
+import {
+  getArtifactRoot,
+  getArtifactDirectories,
+  getTestCaseName,
+  sanitizeTestName,
+} from './artifactPaths.js';
 
 const artifactMap = new Map();
 
 function isTracingManagedByPlaywright(testInfo) {
   const trace = testInfo.project.use.trace ?? testInfo.config.use.trace;
   return trace !== undefined && trace !== 'off';
-}
-
-function sanitizeTestName(title) {
-  return String(title || 'unnamed-test')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '') || 'unnamed-test';
 }
 
 function serializeError(error) {
@@ -29,19 +28,46 @@ export function getArtifactsForTest(testInfo) {
 }
 
 export async function setupArtifactsForTest(page, context, testInfo) {
-  const testName = sanitizeTestName(testInfo.title);
+  const testName = getTestCaseName(
+    testInfo.titlePath,
+    testInfo.project.name
+  );
+  const rootDir = getArtifactRoot(testInfo.config);
+  const {
+    logsDir,
+    screenshotDir,
+    videoDir,
+  } = getArtifactDirectories(rootDir, testName);
   const outputDir = testInfo.outputDir;
-  const screenshotDir = path.join(outputDir, 'screenshots');
-  const logPath = path.join(outputDir, 'test.log');
+  const logPath = path.join(logsDir, 'test.log');
+  const resultPath = path.join(logsDir, 'result.json');
   const tracePath = path.join(outputDir, 'trace.zip');
 
-  fs.mkdirSync(screenshotDir, { recursive: true });
+  const legacyTestName = `${sanitizeTestName(testInfo.project.name)}-${testName}`;
+  for (const categoryDir of [
+    path.dirname(logsDir),
+    path.dirname(screenshotDir),
+    path.dirname(videoDir),
+  ]) {
+    for (const folderName of [testName, legacyTestName]) {
+      fs.rmSync(path.join(categoryDir, folderName), {
+        recursive: true,
+        force: true,
+      });
+    }
+  }
+  for (const directory of [logsDir, screenshotDir, videoDir]) {
+    fs.mkdirSync(directory, { recursive: true });
+  }
 
   const artifacts = {
     testName,
+    rootDir,
     outputDir,
     logPath,
+    resultPath,
     screenshotDir,
+    videoDir,
     tracePath,
     artifactErrors: [],
     traceStarted: false,
@@ -54,10 +80,10 @@ export async function setupArtifactsForTest(page, context, testInfo) {
       const safeLabel = sanitizeTestName(label) || 'step';
       const filePath = path.join(
         screenshotDir,
-        `${testName}_${timestamp}_${safeLabel}.png`
+        `${timestamp}_${safeLabel}.png`
       );
       await page.screenshot({ path: filePath, fullPage: false });
-      this.writeLog(`Screenshot saved: ${path.relative(outputDir, filePath)}`);
+      this.writeLog(`Screenshot saved: ${path.relative(rootDir, filePath)}`);
       return filePath;
     },
   };
@@ -109,7 +135,7 @@ export async function finalizeArtifactsForTest(page, context, testInfo) {
   if (artifacts.traceStarted) {
     try {
       await context.tracing.stop({ path: artifacts.tracePath });
-      artifacts.writeLog(`Trace saved: ${path.relative(artifacts.outputDir, artifacts.tracePath)}`);
+      artifacts.writeLog(`Trace saved: ${path.relative(artifacts.rootDir, artifacts.tracePath)}`);
     } catch (error) {
       const message = `Trace save error: ${error.message}`;
       artifacts.artifactErrors.push(message);
@@ -135,18 +161,20 @@ export async function finalizeArtifactsForTest(page, context, testInfo) {
     errors: testInfo.errors.map(serializeError),
     artifactErrors: artifacts.artifactErrors,
     artifacts: {
-      log: path.relative(artifacts.outputDir, artifacts.logPath),
+      log: path.relative(artifacts.rootDir, artifacts.logPath),
       screenshots: fs.readdirSync(artifacts.screenshotDir),
       trace: fs.existsSync(artifacts.tracePath)
-        ? path.relative(artifacts.outputDir, artifacts.tracePath)
+        ? path.relative(artifacts.rootDir, artifacts.tracePath)
         : null,
-      video: videoSetting && videoSetting !== 'off' ? 'video.webm' : null,
+      video: videoSetting && videoSetting !== 'off'
+        ? path.relative(
+          artifacts.rootDir,
+          path.join(artifacts.videoDir, 'video.webm')
+        )
+        : null,
     },
   };
 
-  fs.writeFileSync(
-    path.join(artifacts.outputDir, 'result.json'),
-    `${JSON.stringify(result, null, 2)}\n`
-  );
+  fs.writeFileSync(artifacts.resultPath, `${JSON.stringify(result, null, 2)}\n`);
   artifactMap.delete(testInfo.testId);
 }

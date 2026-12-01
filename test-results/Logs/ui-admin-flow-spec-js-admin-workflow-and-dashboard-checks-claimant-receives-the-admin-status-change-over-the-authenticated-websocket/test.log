@@ -1,0 +1,18 @@
+[2026-12-01T12:09:48.903Z] Starting test: claimant receives the admin status change over the authenticated websocket
+[2026-12-01T12:09:49.488Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:49.651Z] console:log: [HMR] connected
+[2026-12-01T12:09:50.368Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:50.468Z] console:log: [HMR] connected
+[2026-12-01T12:09:50.586Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:52.942Z] console:log: 📨 WebSocket message received: {type: CLAIM_STATUS_CHANGED, claimId: 5f99c9db-8627-4635-b801-6a0948393cad, newStatus: UNDER_REVIEW, oldStatus: SUBMITTED, timestamp: 2026-12-01T12:09:52.926422044Z}
+[2026-12-01T12:09:52.944Z] console:log: 🔄 Processing WebSocket message: CLAIM_STATUS_CHANGED for claim: 5f99c9db-8627-4635-b801-6a0948393cad isAdmin: false
+[2026-12-01T12:09:52.951Z] console:log: ✨ Updating claim status: 5f99c9db-8627-4635-b801-6a0948393cad → UNDER_REVIEW
+[2026-12-01T12:09:53.660Z] console:log: 📨 WebSocket message received: {type: CLAIM_STATUS_CHANGED, claimId: 5f99c9db-8627-4635-b801-6a0948393cad, newStatus: SUBMITTED, oldStatus: UNDER_REVIEW, timestamp: 2026-12-01T12:09:53.249435976Z}
+[2026-12-01T12:09:53.662Z] console:log: 🔄 Processing WebSocket message: CLAIM_STATUS_CHANGED for claim: 5f99c9db-8627-4635-b801-6a0948393cad isAdmin: false
+[2026-12-01T12:09:53.663Z] console:log: ✨ Updating claim status: 5f99c9db-8627-4635-b801-6a0948393cad → SUBMITTED
+[2026-12-01T12:09:54.299Z] Screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-claimant-receives-the-admin-status-change-over-the-authenticated-websocket\2026-12-01T12-09-54-182Z_final.png
+[2026-12-01T12:09:54.578Z] Trace saved: ..\playwright-output\ui-admin-flow-Admin-workfl-b0fb4-the-authenticated-websocket-chromium\trace.zip
+[2026-12-01T12:09:54.578Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-claimant-receives-the-admin-status-change-over-the-authenticated-websocket\screenshot-1.png
+Playwright screenshot saved: Screenshots\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-claimant-receives-the-admin-status-change-over-the-authenticated-websocket\screenshot-2.png
+Video saved: Videos\ui-admin-flow-spec-js-admin-workflow-and-dashboard-checks-claimant-receives-the-admin-status-change-over-the-authenticated-websocket\video.webm

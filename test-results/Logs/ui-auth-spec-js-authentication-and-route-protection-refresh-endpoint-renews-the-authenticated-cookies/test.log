@@ -1,0 +1,11 @@
+[2026-12-01T12:10:19.357Z] Starting test: refresh endpoint renews the authenticated cookies
+[2026-12-01T12:10:20.277Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:20.516Z] console:log: [HMR] connected
+[2026-12-01T12:10:21.652Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:10:21.742Z] console:log: [HMR] connected
+[2026-12-01T12:10:21.825Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:10:22.701Z] Screenshot saved: Screenshots\ui-auth-spec-js-authentication-and-route-protection-refresh-endpoint-renews-the-authenticated-cookies\2026-12-01T12-10-22-550Z_final.png
+[2026-12-01T12:10:22.913Z] Trace saved: ..\playwright-output\ui-auth-Authentication-and-9f483-s-the-authenticated-cookies-chromium\trace.zip
+[2026-12-01T12:10:22.913Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\ui-auth-spec-js-authentication-and-route-protection-refresh-endpoint-renews-the-authenticated-cookies\screenshot-1.png
+Video saved: Videos\ui-auth-spec-js-authentication-and-route-protection-refresh-endpoint-renews-the-authenticated-cookies\video.webm

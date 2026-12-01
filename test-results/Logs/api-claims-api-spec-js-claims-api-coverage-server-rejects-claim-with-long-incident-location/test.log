@@ -1,0 +1,11 @@
+[2026-12-01T12:08:59.220Z] Starting test: server rejects claim with long incident location
+[2026-12-01T12:08:59.867Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:00.101Z] console:log: [HMR] connected
+[2026-12-01T12:09:00.859Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:00.961Z] console:log: [HMR] connected
+[2026-12-01T12:09:01.070Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:01.886Z] Screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-long-incident-location\2026-12-01T12-09-01-769Z_final.png
+[2026-12-01T12:09:02.176Z] Trace saved: ..\playwright-output\api-claims-api-Claims-API--149a6-with-long-incident-location-chromium\trace.zip
+[2026-12-01T12:09:02.177Z] Completed test with status: passed
+Playwright screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-long-incident-location\screenshot-1.png
+Video saved: Videos\api-claims-api-spec-js-claims-api-coverage-server-rejects-claim-with-long-incident-location\video.webm

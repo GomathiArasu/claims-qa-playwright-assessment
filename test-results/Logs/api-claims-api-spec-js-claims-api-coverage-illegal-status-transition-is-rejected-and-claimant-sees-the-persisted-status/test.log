@@ -1,0 +1,15 @@
+[2026-12-01T12:09:15.039Z] Starting test: illegal status transition is rejected and claimant sees the persisted status
+[2026-12-01T12:09:15.799Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:16.005Z] console:log: [HMR] connected
+[2026-12-01T12:09:16.974Z] console:info: %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-01T12:09:17.105Z] console:log: [HMR] connected
+[2026-12-01T12:09:17.244Z] console:log: ✅ WebSocket connected successfully
+[2026-12-01T12:09:19.523Z] console:log: 📨 WebSocket message received: {type: CLAIM_STATUS_CHANGED, claimId: be884a15-faf0-43cc-ba06-61f5b85303a4, newStatus: REJECTED, oldStatus: SUBMITTED, timestamp: 2026-12-01T12:09:19.513695172Z}
+[2026-12-01T12:09:19.526Z] console:log: 🔄 Processing WebSocket message: CLAIM_STATUS_CHANGED for claim: be884a15-faf0-43cc-ba06-61f5b85303a4 isAdmin: false
+[2026-12-01T12:09:19.527Z] console:log: ✨ Updating claim status: be884a15-faf0-43cc-ba06-61f5b85303a4 → REJECTED
+[2026-12-01T12:09:20.822Z] Screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-illegal-status-transition-is-rejected-and-claimant-sees-the-persisted-status\2026-12-01T12-09-20-665Z_final.png
+[2026-12-01T12:09:21.092Z] Trace saved: ..\playwright-output\api-claims-api-Claims-API--034e5-t-sees-the-persisted-status-chromium\trace.zip
+[2026-12-01T12:09:21.093Z] Completed test with status: failed
+Playwright screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-illegal-status-transition-is-rejected-and-claimant-sees-the-persisted-status\screenshot-1.png
+Playwright screenshot saved: Screenshots\api-claims-api-spec-js-claims-api-coverage-illegal-status-transition-is-rejected-and-claimant-sees-the-persisted-status\screenshot-2.png
+Video saved: Videos\api-claims-api-spec-js-claims-api-coverage-illegal-status-transition-is-rejected-and-claimant-sees-the-persisted-status\video.webm

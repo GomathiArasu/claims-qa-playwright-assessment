@@ -1,0 +1,28 @@
+{
+  "testId": "70e18bc6b1facb2f5717-d99bf2793a4de9319f3f",
+  "title": "admin dashboard stats endpoint returns a structured response",
+  "titlePath": [
+    "api\\claims-api.spec.js",
+    "Claims API coverage",
+    "admin dashboard stats endpoint returns a structured response"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\api\\claims-api.spec.js",
+  "line": 61,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 2042,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\api-claims-api-spec-js-claims-api-coverage-admin-dashboard-stats-endpoint-returns-a-structured-response\\test.log",
+    "screenshots": [
+      "2026-12-01T12-08-37-312Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\api-claims-api-Claims-API--1eb9d-turns-a-structured-response-chromium\\trace.zip",
+    "video": "Videos\\api-claims-api-spec-js-claims-api-coverage-admin-dashboard-stats-endpoint-returns-a-structured-response\\video.webm"
+  }
+}

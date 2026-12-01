@@ -1,0 +1,29 @@
+{
+  "testId": "11029c7d42931dffc4e3-f5dd6f22ba0b0a1b7e07",
+  "title": "description length validation is enforced for claims",
+  "titlePath": [
+    "ui\\claims-workflow.spec.js",
+    "Claim creation and validation",
+    "description length validation is enforced for claims"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\claims-workflow.spec.js",
+  "line": 73,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 3173,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-claims-workflow-spec-js-claim-creation-and-validation-description-length-validation-is-enforced-for-claims\\test.log",
+    "screenshots": [
+      "2026-12-01T12-10-35-794Z_description-validation.png",
+      "2026-12-01T12-10-36-032Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-claims-workflow-Claim-c-e625a-tion-is-enforced-for-claims-chromium\\trace.zip",
+    "video": "Videos\\ui-claims-workflow-spec-js-claim-creation-and-validation-description-length-validation-is-enforced-for-claims\\video.webm"
+  }
+}

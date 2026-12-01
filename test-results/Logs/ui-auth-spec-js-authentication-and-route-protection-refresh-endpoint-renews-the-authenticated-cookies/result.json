@@ -1,0 +1,28 @@
+{
+  "testId": "2ebdd61f397d04caf574-d169ea5fe90700351d3b",
+  "title": "refresh endpoint renews the authenticated cookies",
+  "titlePath": [
+    "ui\\auth.spec.js",
+    "Authentication and route protection",
+    "refresh endpoint renews the authenticated cookies"
+  ],
+  "file": "C:\\Users\\aspir\\Documents\\tech-assess-qa\\tech-assess-qa\\demo-app\\code\\playwright-qa-framework\\tests\\ui\\auth.spec.js",
+  "line": 70,
+  "column": 3,
+  "project": "chromium",
+  "status": "passed",
+  "expectedStatus": "passed",
+  "durationMs": 2978,
+  "retry": 0,
+  "errors": [],
+  "artifactErrors": [],
+  "artifacts": {
+    "log": "Logs\\ui-auth-spec-js-authentication-and-route-protection-refresh-endpoint-renews-the-authenticated-cookies\\test.log",
+    "screenshots": [
+      "2026-12-01T12-10-22-550Z_final.png",
+      "screenshot-1.png"
+    ],
+    "trace": "..\\playwright-output\\ui-auth-Authentication-and-9f483-s-the-authenticated-cookies-chromium\\trace.zip",
+    "video": "Videos\\ui-auth-spec-js-authentication-and-route-protection-refresh-endpoint-renews-the-authenticated-cookies\\video.webm"
+  }
+}
